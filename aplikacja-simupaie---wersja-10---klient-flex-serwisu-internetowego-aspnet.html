@@ -1,0 +1,2042 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pl-pam-aspnet-juin-2010/aplikacja-simupaie---wersja-10---klient-flex-serwisu-internetowego-aspnet.html">
+      
+      
+        <link rel="prev" href="aplikacja-simupaie---wersja-9---integracja-spring--nhibernate.html">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>14. Aplikacja [SimuPaie] – wersja 10 – klient Flex serwisu internetowego ASP.NET - Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#14-aplikacja-simupaie-wersja-10-klient-flex-serwisu-internetowego-aspnet" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" class="md-header__button md-logo" aria-label="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              14. Aplikacja [SimuPaie] – wersja 10 – klient Flex serwisu internetowego ASP.NET
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pl-pam-aspnet-juin-2010" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" class="md-nav__button md-logo" aria-label="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pl-pam-aspnet-juin-2010" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Witamy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="krotkie-wprowadzenie-do-aspnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Krótkie wprowadzenie do ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Studium przypadku
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-1---aspnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Aplikacja [SimuPaie] – wersja 1 – ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacj-cja-simupaie---wersja-2---ajax--aspnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Aplikacj cja [SimuPaie] – wersja 2 – AJAX / ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-orm-nhibernate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Wprowadzenie do ORM NHibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-3---architektura-trojwarstwowa-z-nhibernate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aplikacja [SimuPaie] – wersja 3 – architektura trójwarstwowa z NHibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-4---aspnet--wiele-widokow--jedna-strona.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Aplikacja [SimuPaie] – wersja 4 – ASP.NET / wiele widoków / jedna strona
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-5---aspnet--usluga-internetowa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Aplikacja [SimuPaie] – wersja 5 – ASP.NET / usługa internetowa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-6---klient-aspnet-serwisu-internetowego.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Aplikacja [SimuPaie] – wersja 6 – klient ASP.NET serwisu internetowego
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-7---aspnet--wiele-widokow--wiele-stron.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Aplikacja [SimuPaie] – wersja 7 – ASP.NET / wiele widoków / wiele stron
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-8---klient-aspnet-uslugi-internetowej.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Aplikacja [SimuPaie] – wersja 8 – klient ASP.NET usługi internetowej
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-9---integracja-spring--nhibernate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Aplikacja [SimuPaie] – wersja 9 – integracja Spring / NHibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Aplikacja [SimuPaie] – wersja 10 – klient Flex serwisu internetowego ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="aplikacja-simupaie---wersja-10---klient-flex-serwisu-internetowego-aspnet.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Aplikacja [SimuPaie] – wersja 10 – klient Flex serwisu internetowego ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#141-architektura-aplikacji-klient-serwer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1. Architektura aplikacji klient-serwer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#142-projekt-klienta-w-flex-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2. Projekt klienta w Flex 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#143-widok-nr-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3. Widok nr 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#144-widok-nr-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4. Widok nr 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#145-widok-nr-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5. Widok nr 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#146-widok-nr-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6. Widok nr 4
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="14-aplikacja-simupaie-wersja-10-klient-flex-serwisu-internetowego-aspnet">14. <span style="color: #365f91">Aplikacja [SimuPaie] – wersja 10 – klient Flex serwisu internetowego ASP.NET</span></h1>
+<p>Przedstawiamy teraz klienta <strong>Flex</strong> dla usługi internetowej ASP.NET w wersji 5. Wykorzystywanym narzędziem jest Flex Builder 3 (IDE). Wersję demonstracyjną tego produktu można pobrać pod adresem URL [https://www.adobe.com/cfusion/tdrc/index.cfm?loc=fr_fr&amp;product=flex]. Flex Builder 3 jest środowiskiem Eclipse. Ponadto do uruchamiania klienta Flex używamy serwera WWW Apache z pakietu <strong>Wamp</strong> [http://www.wampserver.com/]. Nadaje się do tego dowolny serwer <strong>Apache</strong>. Przeglądarka wyświetlająca klienta Flex musi posiadać wtyczkę <strong>Flash Player</strong> w wersji co najmniej 9.</p>
+<p>Aplikacje Flex charakteryzują się tym, że działają w ramach wtyczki Flash Player przeglądarki. Pod tym względem przypominają aplikacje Ajax, które osadzają w stronach wysyłanych do przeglądarki skrypty JavaScript, które są następnie wykonywane w przeglądarce. Aplikacja Flex nie jest aplikacją internetową w potocznym rozumieniu tego terminu: jest to aplikacja kliencka korzystająca z usług dostarczanych przez serwery internetowe. Pod tym względem przypomina aplikację biurkową, która byłaby klientem tych samych usług. Różni się jednak pod jednym względem: jest ona początkowo pobierana z serwera internetowego do przeglądarki wyposażonej we wtyczkę Flash Player zdolną do jej uruchomienia. </p>
+<p>Podobnie jak aplikacja biurkowa, aplikacja Flex składa się głównie z dwóch elementów:</p>
+<ul>
+  <li>część <b>prezentacyjna</b>: widoki wyświetlane w przeglądarce. Widoki te charakteryzują się bogactwem funkcji typowym dla okien aplikacji biurowych. Widok jest opisany za pomocą języka znaczników o nazwie <b>MXML</b>.
+  </li>
+  <li>część <b>kodu</b>, która zarządza głównie zdarzeniami wywołanymi przez działania użytkownika na widoku. Kod ten można napisać również w <b>języku MXML </b>lub w języku obiektowym o nazwie <b>ActionScript</b>. Należy rozróżnić dwa rodzaje zdarzeń:
+    <ul>
+      <li>zdarzenie wymagające wymiany danych z serwerem internetowym: wypełnienie listy danymi dostarczonymi przez aplikację internetową, wysłanie danych z formularza na serwer itp. Flex udostępnia szereg metod umożliwiających komunikację z serwerem w sposób przezroczysty dla programisty. Metody te są domyślnie <b>asynchroniczne</b>: użytkownik może kontynuować interakcję z widokiem podczas wysyłania żądania do serwera.
+      </li>
+      <li>zdarzenie, które zmienia wyświetlany widok bez wymiany danych z serwerem, na przykład przeciągnięcie elementu z drzewa i upuszczenie go na liście. Ten rodzaj zdarzenia jest w całości przetwarzany lokalnie w przeglądarce.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Aplikacja Flex jest często uruchamiana w następujący sposób:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004160000012DF2F35CE6.png" width="523" height="151" style="display:inline-block; margin:4px;width:13.838cm;height:3.983cm;" class="odt-zoomable" data-zoom-src="images/10000000000004160000012DF2F35CE6.png" /></td></tr></table>
+
+<ul>
+  <li>w , żądana jest strona HTML
+  </li>
+  <li>w [2], a następnie jest wysyłana. Zawiera ona plik binarny <b>SWF </b>(<b>ShockWave </b>Flash) zawierający całą aplikację Flex: wszystkie widoki oraz kod zarządzający zdarzeniami w tych widokach. Plik ten zostanie uruchomiony przez wtyczkę Flash Player  przeglądarki.
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003F10000012BC354BD1A.png" width="505" height="150" style="display:inline-block; margin:4px;width:13.349cm;height:3.956cm;" class="odt-zoomable" data-zoom-src="images/10000000000003F10000012BC354BD1A.png" /></td></tr></table>
+
+<ul>
+  <li>Klient Flex działa lokalnie w przeglądarce, z wyjątkiem sytuacji, gdy potrzebuje danych zewnętrznych. W takim przypadku wysyła zapytanie do serwera [3]. Otrzymuje je w formacie [4] w różnych formatach: XML lub binarnym. Aplikacja wywoływana na serwerze WWW może być napisana w dowolnym języku programowania. Liczy się wyłącznie format odpowiedzi.
+  </li>
+</ul>
+
+<p>Opisaliśmy architekturę działania aplikacji Flex, aby czytelnik mógł dostrzec różnicę między nią a klasyczną aplikacją internetową, w której strony nie zawierają kodu (JavaScript, Flex, Silverlight itp.), który byłby wykonywany przez przeglądarkę. W tym ostatnim przypadku przeglądarka pełni rolę bierną: po prostu wyświetla strony HTML utworzone na serwerze internetowym, który je do niej przesyła.</p>
+<h2 id="141-architektura-aplikacji-klient-serwer">14.1. <span style="color: #4f81bd">Architektura aplikacji klient-serwer</span></h2>
+<p>Wdrożona architektura klient-serwer jest analogiczna do architektury z wersji 6 i 8:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000066000000183281AB48F.png" width="680" height="161" style="display:inline-block; margin:4px;width:17.997cm;height:4.267cm;" class="odt-zoomable" data-zoom-src="images/100000000000066000000183281AB48F.png" /></td></tr></table>
+
+<p>W [1] warstwa internetowa ASP.NET została zastąpiona warstwą internetową Flex napisaną w MXML i ActionScript. Klient [C] zostanie wygenerowany przez program IDE Flex Builder. Należy tutaj pamiętać, że architektura ta obejmuje dwa serwery internetowe, które nie zostały przedstawione:</p>
+<ul>
+  <li>serwer internetowy ASP.NET, na którym działa usługa internetowa [S]
+  </li>
+  <li>serwer WWW APACHE, na którym działa klient WWW [1]
+  </li>
+</ul>
+
+<h2 id="142-projekt-klienta-w-flex-3">14.2. <span style="color: #4f81bd">Projekt klienta w Flex 3</span></h2>
+<p>Tworzymy klienta Flex przy użyciu programu IDE Flex Builder 3:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000545000000D90204185F.png" width="675" height="109" style="display:inline-block; margin:4px;width:17.847cm;height:2.872cm;" class="odt-zoomable" data-zoom-src="images/1000000000000545000000D90204185F.png" /></td></tr></table>
+
+<ul>
+  <li>w programie Flex Builder 3 tworzymy nowy projekt o nazwie [1]
+  </li>
+  <li>nadajemy mu nazwę [2] i określamy w [3], w którym folderze ma zostać wygenerowany
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000059F000000E746A810EE.png" width="680" height="109" style="display:inline-block; margin:4px;width:17.997cm;height:2.889cm;" class="odt-zoomable" data-zoom-src="images/100000000000059F000000E746A810EE.png" /></td></tr></table>
+
+<ul>
+  <li>w [4] nadajemy nazwę głównej aplikacji (tej, która będzie uruchamiana)
+  </li>
+  <li>w polu [5] określa się, że po wygenerowaniu projekt
+  </li>
+  <li>w [6] – główny plik aplikacji MXML
+  </li>
+  <li>plik MXML zawiera widok oraz kod obsługi zdarzeń tego widoku. Zakładka [Source] [7] zapewnia dostęp do pliku MXML. Znajdują się w nim znaczniki <i>&lt;mx&gt; </i>opisujące widok, a także kod ActionScript.
+  </li>
+  <li>Widok można utworzyć graficznie, korzystając z zakładki [Design] [8]. Tagi MXML opisujące widok są wówczas generowane automatycznie w zakładce [Source]. Działa to również w drugą stronę: tagi MXML dodane bezpośrednio w zakładce [Source] są odzwierciedlane graficznie w zakładce [Design].
+  </li>
+</ul>
+
+<h2 id="143-widok-nr-1">14.3. <span style="color: #4f81bd">Widok nr 1</span></h2>
+<p><span style="color: #000000">Będziemy stopniowo tworzyć interfejs internetowy analogiczny do tego z wersji 1 (patrz </span>akapit<a href="aplikacja-simupaie---wersja-1---aspnet.html#pam-v1"><u><span style="color: #0563c1"> 4</span></u></a><span style="color: #000000">). Najpierw tworzymy następujący interfejs:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000634000001728320E3F1.png" width="680" height="158" style="display:inline-block; margin:4px;width:17.997cm;height:4.193cm;" class="odt-zoomable" data-zoom-src="images/1000000000000634000001728320E3F1.png" /></td></tr></table>
+
+<ul>
+  <li><span style="color: #000000">w [1] – widok po nawiązaniu połączenia z serwisem internetowym. Lista pracowników jest wtedy wypełniona.</span>
+  </li>
+  <li><span style="color: #000000">w pliku [2] – widok po nieudanej próbie połączenia z serwisem internetowym. Wyświetlany jest wówczas komunikat o błędzie.</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Główny plik klienta [main.xml] wygląda następująco:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:Application</span><span style="color:#000000"> xmlns:mx=&quot;</span><span style="color:#990000">http://www.adobe.com/2006/mxml</span><span style="color:#000000">&quot; layout=&quot;</span><span style="color:#990000">vertical</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    creationComplete=&quot;init()&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> width=&quot;</span><span style="color:#990000">100%</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;</span><span style="color:#990000">Feuille de salaire</span><span style="color:#000000">&quot; fontSize=&quot;</span><span style="color:#990000">30</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:HBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;</span><span style="color:#990000">Employés</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;mx:ComboBox</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">cmbEmployes</span><span style="color:#000000">&quot; dataProvider=&quot;</span><span style="color:#990000">{</span><span style="color:#000000">employes</span><span style="color:#990000">}</span><span style="color:#000000">&quot; labelFunction=&quot;</span><span style="color:#990000">displayEmploye</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;</span><span style="color:#990000">Heures travaillées</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;mx:TextInput</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">txtHeuresTravaillees</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;</span><span style="color:#990000">Jours travaillés</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;mx:NumericStepper</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">joursTravailles</span><span style="color:#000000">&quot; minimum=&quot;</span><span style="color:#990000">0</span><span style="color:#000000">&quot; maximum=&quot;</span><span style="color:#990000">31</span><span style="color:#000000">&quot; stepSize=&quot;</span><span style="color:#990000">1</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;mx:Button</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">btnSalaire</span><span style="color:#000000">&quot; label=&quot;</span><span style="color:#990000">Salaire</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:HBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:TextArea</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">msg</span><span style="color:#000000">&quot; minWidth=&quot;</span><span style="color:#990000">400</span><span style="color:#000000">&quot; minHeight=&quot;</span><span style="color:#990000">100</span><span style="color:#000000">&quot; editable=&quot;</span><span style="color:#990000">false</span><span style="color:#000000">&quot; visible=&quot;</span><span style="color:#990000">true</span><span style="color:#000000">&quot; enabled=&quot;</span><span style="color:#990000">true</span><span style="color:#000000">&quot; horizontalScrollPolicy=&quot;</span><span style="color:#990000">auto</span><span style="color:#000000">&quot; verticalScrollPolicy=&quot;</span><span style="color:#990000">auto</span><span style="color:#000000">&quot; x=&quot;</span><span style="color:#990000">0</span><span style="color:#000000">&quot; y=&quot;</span><span style="color:#990000">0</span><span style="color:#000000">&quot; maxHeight=&quot;</span><span style="color:#990000">100</span><span style="color:#000000">&quot; maxWidth=&quot;</span><span style="color:#990000">400</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span><span style="color:#000000">        </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:WebService</span><span style="color:#000000"> ...</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">...</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;/mx:WebService&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#006633">&lt;mx:Script&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &lt;![CDATA[</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">...</span>    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// dane</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            [</span><span style="font-weight:bold;color:#0033ff">Bindable</span><span style="color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> employes : ArrayCollection;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> init():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ]]&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#006633">&lt;/mx:Script&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;/mx:Application&gt;</span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">W tym kodzie należy rozróżnić różne elementy:</span></p>
+<ul>
+  <li><span style="color: #000000">definicję aplikacji (wiersze 2–3)</span>
+  </li>
+  <li><span style="color: #000000">opis widoku aplikacji (wiersze 4–25)</span>
+  </li>
+  <li><span style="color: #000000">procedury obsługi zdarzeń w języku ActionScript wewnątrz tagu &lt;mx:Script&gt; (wiersze 31–42)</span>
+  </li>
+  <li><span style="color: #000000">definicję zdalnej usługi internetowej (wiersze 27–29)</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Na początek omówmy definicję samej aplikacji oraz opis jej widoku:</span></p>
+<ul>
+  <li><span style="color: #000000">wiersze 2–3: określają: </span>
+    <ul>
+      <li><span style="color: #000000">sposób rozmieszczenia komponentów w kontenerze widoku. Atrybut </span><i><span style="color: #000000">layout=&quot;vertical&quot; </span></i><span style="color: #000000">wskazuje, że komponenty będą umieszczone jeden pod drugim.</span>
+      </li>
+      <li><span style="color: #000000">metodę, która ma zostać wykonana po utworzeniu instancji widoku, c.a.d. moment, w którym wszystkie jego komponenty zostaną zainicjowane.  Atrybut </span><i><span style="color: #000000">creationComplete=&quot;init();&quot; </span></i><span style="color: #000000"> oznacza, że należy wykonać metodę </span><i><span style="color: #000000">init </span></i><span style="color: #000000">z linii 38. </span><i><span style="color: #000000">creationComplete </span></i><span style="color: #000000">jest jednym ze zdarzeń, które może wygenerować klasa </span><i><span style="color: #000000">Application</span></i><span style="color: #000000">.</span>
+      </li>
+    </ul>
+  </li>
+  <li><span style="color: #000000">wiersze 4–25 definiują komponenty widoku</span>
+  </li>
+  <li><span style="color: #000000">wiersze 4–25: kontener pionowy: komponenty będą w nim umieszczone jeden pod drugim</span>
+  </li>
+  <li><span style="color: #000000">wiersz 5: definiuje tekst</span>
+  </li>
+  <li><span style="color: #000000">wiersze 6–23: kontener poziomy: komponenty będą w nim rozmieszczone poziomo</span>
+  </li>
+  <li><span style="color: #000000">wiersze 7–10: kontener pionowy, który będzie zawierał tekst i listę rozwijaną</span>
+  </li>
+  <li><span style="color: #000000">wiersz 8: tekst</span>
+  </li>
+  <li><span style="color: #000000">wiersz 9: lista rozwijana, w której umieścimy listę pracowników. Tag </span><i><span style="color: #000000">dataProvider=&quot;</span></i><i><span style="color: #990000">{</span></i><i><span style="color: #000000">employes</span></i><i><span style="color: #990000">}</span></i><i><span style="color: #000000">&quot; </span></i><span style="color: #000000">wskazuje źródło danych, które mają wypełnić listę. W tym przypadku lista zostanie wypełniona obiektem </span><i><span style="color: #000000">employes </span></i><span style="color: #000000">zdefiniowanym w wierszu 36. Aby móc wpisać </span><i><span style="color: #000000">dataProvider=&quot;</span></i><i><span style="color: #990000">{</span></i><i><span style="color: #000000">employes</span></i><i><span style="color: #990000">}</span></i><i><span style="color: #000000">&quot;, </span></i><span style="color: #000000">pole </span><i><span style="color: #000000">employes</span></i><span style="color: #000000"> musi posiadać atrybut [Bindable] (wiersz 35). Atrybut ten umożliwia odwołanie się do zmiennej ActionScript poza tagiem &lt;</span><i><span style="color: #000000">mx:Script</span></i><span style="color: #000000">&gt;. Pole </span><i><span style="color: #000000">employes </span></i><span style="color: #000000">jest typu </span><i><span style="color: #000000">ArrayCollection</span></i><span style="color: #000000">, czyli typu ActionScript, który umożliwia przechowywanie list obiektów, w tym przypadku listy obiektów typu </span><i><span style="color: #000000">Employe</span></i><span style="color: #000000">.</span>
+  </li>
+  <li><span style="color: #000000">wiersze 11–14: pionowy kontener, który będzie zawierał tekst i pole wprowadzania danych</span>
+  </li>
+  <li><span style="color: #000000">wiersz 12: tekst</span>
+  </li>
+  <li><span style="color: #000000">wiersz 13: pole wprowadzania przepracowanych godzin.</span>
+  </li>
+  <li><span style="color: #000000">wiersze 15–18: pionowy kontener, który będzie zawierał tekst i licznik</span>
+  </li>
+  <li><span style="color: #000000">wiersz 16: tekst</span>
+  </li>
+  <li><span style="color: #000000">wiersz 17: licznik, który umożliwi wprowadzanie liczby przepracowanych dni.</span>
+  </li>
+  <li><span style="color: #000000">wiersze 19–22: pionowy kontener, w którym znajdzie się tekst oraz przycisk uruchamiający obliczenie wynagrodzenia osoby wybranej z listy rozwijanej.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 20: tekst</span>
+  </li>
+  <li><span style="color: #000000">wiersz 21: przycisk.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 23: koniec kontenera poziomego rozpoczętego w wierszu 6</span>
+  </li>
+  <li><span style="color: #000000">wiersz 24: pole tekstowe w komponencie typu </span><i><span style="color: #000000">TextArea</span></i><span style="color: #000000">. Będzie ono wyświetlać komunikaty o błędach.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 25: koniec kontenera pionowego rozpoczętego w wierszu 4</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Wiersze 4–25 generują następujący widok w zakładce [Design]:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004930000018CE907FA06.png" width="586" height="198" style="display:inline-block; margin:4px;width:15.492cm;height:5.239cm;" class="odt-zoomable" data-zoom-src="images/10000000000004930000018CE907FA06.png" /></td></tr></table>
+
+<ul>
+  <li><span style="color: #000000">[1]: został wygenerowany przez komponent </span><i><span style="color: #000000">Label </span></i><span style="color: #000000">z wiersza 5</span>
+  </li>
+  <li><span style="color: #000000">[2]: został wygenerowany przez komponent </span><i><span style="color: #000000">ComboBox </span></i><span style="color: #000000">z wiersza 9</span>
+  </li>
+  <li><span style="color: #000000">[3]: został wygenerowany przez komponent </span><i><span style="color: #000000">TextInput </span></i><span style="color: #000000">z wiersza 13</span>
+  </li>
+  <li><span style="color: #000000">[4]: został wygenerowany przez komponent </span><i><span style="color: #000000">NumericStepper </span></i><span style="color: #000000">z linii 17</span>
+  </li>
+  <li><span style="color: #000000">[5]: został wygenerowany przez komponent </span><i>Button </i><span style="color: #000000">z wiersza 21</span>
+  </li>
+  <li><span style="color: #000000">[6]: został wygenerowany przez komponent </span><i>TextArea </i><span style="color: #000000">z wiersza 24</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Przyjrzyjmy się teraz deklaracji zdalnej usługi internetowej:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:WebService</span> id=&quot;<span style="color:#990000">pam</span>&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        wsdl=&quot;</span><span style="color:#990000">http://localhost:1077/Service1.asmx?WSDL</span><span style="color:#000000">&quot; </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        fault=&quot;wsFault(event);&quot; </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        showBusyCursor=&quot;</span><span style="color:#990000">true</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:operation</span><span style="color:#000000"> </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            name=&quot;</span><span style="color:#990000">GetAllIdentitesEmployes</span><span style="color:#000000">&quot; </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            result=&quot;loadEmployesCompleted(event)&quot; </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            fault=&quot;loadEmployesFault(event);&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:request/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:operation&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;/mx:WebService&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<ul>
+  <li><span style="color: #000000">wiersz 1: serwis internetowy ma identyfikator </span><i><span style="color: #000000">pam </span></i><span style="color: #000000">(atrybut id)</span>
+  </li>
+  <li><span style="color: #000000">wiersz 2: identyfikator URI pliku WSDL serwisu internetowego (patrz punkt</span><a href="aplikacja-simupaie---wersja-5---aspnet--usluga-internetowa.html#pam-v5-url-wsdl"><u><span style="color: #0563c1"> 9.2</span></u></a><span style="color: #000000">)</span>
+  </li>
+  <li><span style="color: #000000">wiersz 3: metoda, która ma zostać wykonana w przypadku wystąpienia błędu podczas wymiany danych z usługą internetową: metoda </span><i><span style="color: #000000">wsFault</span></i><span style="color: #000000">.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 4: żądanie wyświetlenia wskaźnika informującego użytkownika, że trwa wymiana danych z serwisem internetowym.</span>
+  </li>
+  <li><span style="color: #000000">wiersze 5–10: jedna z operacji oferowanych przez zdalną usługę internetową. W tym przypadku metoda </span><i><span style="color: #000000">GetAllIdentitesEmployes</span></i><span style="color: #000000">.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 7: metoda do wykonania, gdy wywołanie tej metody zakończy się pomyślnie, c.a.d. Gdy serwis internetowy poprawnie zwróci listę pracowników</span>
+  </li>
+  <li><span style="color: #000000">wiersz 8: metoda do wykonania, gdy wywołanie tej metody zakończy się błędem.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 9: parametry operacji </span><i><span style="color: #000000">GetAllIdentitesEmployes</span></i><span style="color: #000000">. Wiemy, że ta metoda nie oczekuje żadnych parametrów. Dlatego pozostawiamy tag &lt;</span><i><span style="color: #000000">mx:request</span></i><span style="color: #000000">&gt; pusty.</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Przyjrzyjmy się teraz kodowi ActionScript powiązanemu z usługą internetową:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;mx:Script&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &lt;![CDATA[</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.rpc.events.FaultEvent;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.collections.ArrayCollection;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.rpc.events.ResultEvent;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// dane</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            [</span><span style="font-weight:bold;color:#0033ff">Bindable</span><span style="color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> employes : ArrayCollection;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> init():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// zapisywanie współrzędnych pola komunikatu</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                msgHeight=msg.height;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                msgWidth=msg.width;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// ukrywanie pola komunikatu</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                hideMsg();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// wysyłamy żądanie do zdalnej usługi internetowej w celu uzyskania uproszczonej listy pracowników</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                pam.GetAllIdentitesEmployes.send();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> wsFault(event:Event):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// zgłaszanie błędu</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                    msg.text=</span><span style="font-weight:bold;color:#990000">&quot;Service distant indisponible&quot;</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    showMsg();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> loadEmployesCompleted(event:ResultEvent):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// wypełnianie listy rozwijanej pracowników</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                employes=event.result </span><span style="font-weight:bold;color:#0033ff">as</span><span style="color:#000000"> ArrayCollection;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> displayEmploye(employe:Object):String{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// identyfikator pracownika</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#0033ff">return</span><span style="color:#000000"> employe.Prenom + </span><span style="font-weight:bold;color:#990000">&quot; &quot;</span><span style="color:#000000"> + employe.Nom;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> loadEmployesFault(event:FaultEvent):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// wyświetlenie komunikatu o błędzie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                msg.text=event.fault.message;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// formularz</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                showMsg();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// zarządzanie blokami</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> msgWidth:int;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> msgHeight:int;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> hideMsg():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            msg.height=0;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            msg.width=0;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> showMsg():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            msg.height=msgHeight;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            msg.width=msgWidth;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ]]&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#006633">&lt;/mx:Script&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li><span style="color: #000000">wiersz 11: metoda </span><i><span style="color: #000000">init </span></i><span style="color: #000000">jest wykonywana przy uruchomieniu aplikacji, ponieważ napisaliśmy:</span>
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:Application</span><span style="color:#000000"> xmlns:mx=&quot;</span><span style="color:#990000">http://www.adobe.com/2006/mxml</span><span style="color:#000000">&quot; layout=&quot;</span><span style="color:#990000">vertical</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    creationComplete=&quot;init()&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li><span style="color: #000000">wiersze 13–14: zapisujemy wysokość i szerokość obszaru komunikatu. Wykorzystuje się dwie metody: </span><i><span style="color: #000000">hideMsg </span></i><span style="color: #000000">(wiersze 48–51) oraz </span><i><span style="color: #000000">showMsg </span></i><span style="color: #000000">(wiersze 53–56) do odpowiednio ukrywania lub wyświetlania obszaru komunikatu w zależności od tego, czy wystąpił błąd, czy nie. Metoda </span><i><span style="color: #000000">hideMsg </span></i><span style="color: #000000">ukrywa obszar komunikatu, ustawiając jego wysokość i szerokość na 0. Metoda </span><i><span style="color: #000000">showMsg </span></i><span style="color: #000000">wyświetla obszar komunikatu, przywracając mu wysokość i szerokość zapisane w metodzie </span><i><span style="color: #000000">init</span></i><span style="color: #000000">.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 16: ukrywa się obszar komunikatu. Na początku nie ma błędu.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 18: wywoływana jest metoda </span><i><span style="color: #000000">GetAllIdentitesEmploye </span></i><span style="color: #000000">(wiersz 6 serwisu internetowego) serwisu internetowego </span><i><span style="color: #000000">pam </span></i><span style="color: #000000">(wiersz 1 serwisu internetowego). Wywołanie ma charakter asynchroniczny. Wiersz 7 usługi internetowej wskazuje, że metoda </span><i><span style="color: #000000">loadEmployesCompleted </span></i><span style="color: #000000">zostanie wykonana, jeśli to wywołanie asynchroniczne zakończy się pomyślnie. Wiersz 8 usługi internetowej wskazuje, że metoda </span><i><span style="color: #000000">loadEmployesFault </span></i><span style="color: #000000">zostanie wykonana, jeśli to wywołanie asynchroniczne zakończy się niepomyślnie.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 27: metoda </span><i><span style="color: #000000">loadEmployesCompleted, </span></i><span style="color: #000000">która jest wykonywana, jeśli wywołanie serwisu internetowego z wiersza 18 zakończy się pomyślnie.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 29: wiadomo, że serwis internetowy zwraca odpowiedź XML. Warto powrócić do niej, aby zrozumieć kod ActionScript:</span>
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005DD000002286D672F46.png" width="680" height="250" style="display:inline-block; margin:4px;width:17.997cm;height:6.618cm;" class="odt-zoomable" data-zoom-src="images/10000000000005DD000002286D672F46.png" /></td></tr></table>
+
+<ul>
+  <li>w [1], strona serwisu internetowego [Service.asmx]
+  </li>
+  <li>w [2], link do strony testowej metody [GetAllIdentitesEmployes]
+  </li>
+  <li>w [3] – test został przeprowadzony. Nie oczekuje się żadnych parametrów.
+  </li>
+  <li>w [4]: odpowiedź XML zawiera tabelę pracowników. Dla każdego z nich mamy pięć informacji zawartych w tagach &lt;Id&gt;, &lt;Version&gt;, <i>&lt;SS&gt;</i>, <i>&lt;Nom&gt;</i>, <i>&lt;Prenom&gt;</i>. Jeśli odpowiedź XML zostanie umieszczona w tablicy <i>employes </i>typu <i>ArrayCollection</i>:
+    <ul>
+      <li><i>employes.getItemAt(i)</i>: jest elementem nr i tablicy
+      </li>
+      <li><i>employes.getItemAt(i).SS</i>: to numer ubezpieczenia społecznego tego pracownika.
+      </li>
+      <li><i>employes.getItemAt(i).Nazwisko</i>: to nazwisko tego pracownika
+      </li>
+      <li>...
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Wróćmy do kodu ActionScript:</span></p>
+<ul>
+  <li><span style="color: #000000">wiersz 29: </span><i><span style="color: #000000">event.result </span></i><span style="color: #000000">reprezentuje odpowiedź XML z serwisu internetowego. Metoda </span><i><span style="color: #000000">GetAllIdentitesEmployes </span></i><span style="color: #000000">zwraca tablicę pracowników. </span><i><span style="color: #000000">event.result </span></i><span style="color: #000000">reprezentuje tę tablicę pracowników. Jest ona umieszczana w zmiennej typu </span><i><span style="color: #000000">ArrayCollection</span></i><span style="color: #000000">, który ogólnie reprezentuje zbiór obiektów. Ta zmienna o nazwie </span><i><span style="color: #000000">employes </span></i><span style="color: #000000">została zadeklarowana w wierszu 9. Przypomnijmy, że zmienna ta stanowi źródło danych dla listy rozwijanej pracowników:</span>
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:ComboBox</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">cmbEmployes</span><span style="color:#000000">&quot; dataProvider=&quot;</span><span style="color:#990000">{</span><span style="color:#000000">employes</span><span style="color:#990000">}</span><span style="color:#000000">&quot; labelFunction=&quot;</span><span style="color:#990000">displayEmploye</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">Dla każdego pracownika z tego źródła danych lista rozwijana wywoła metodę </span><em><span style="color: #000000">displayEmploye </span></em><span style="color: #000000">(atrybut </span><em><span style="color: #000000">labelFunction</span></em><span style="color: #000000">) w celu wyświetlenia pracownika. W wierszach 32–34 widać, że metoda ta wyświetla imię i nazwisko pracownika.</span></p>
+<ul>
+  <li><span style="color: #000000">wiersz 37: metoda </span><i><span style="color: #000000">loadEmployesFault</span></i><span style="color: #000000">, która jest uruchamiana, jeśli wywołanie serwisu internetowego z wiersza 18 zakończy się niepowodzeniem. </span><i><span style="color: #000000">event.fault.message </span></i><span style="color: #000000">to komunikat o błędzie zwrócony przez serwis internetowy.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 39: ten komunikat o błędzie jest umieszczany w polu komunikatu</span>
+  </li>
+  <li><span style="color: #000000">wiersz 41: wyświetlane jest pole komunikatu.</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Po skompilowaniu aplikacji jej kod wykonywalny znajduje się w folderze [bin-debug] projektu Flex:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001A80000011ACD68D95D.png" width="212" height="141" style="display:inline-block; margin:4px;width:5.609cm;height:3.731cm;" class="odt-zoomable" data-zoom-src="images/10000000000001A80000011ACD68D95D.png" /></td></tr></table>
+
+<p><span style="color: #000000">Powyżej</span></p>
+<ul>
+  <li><span style="color: #000000">plik [main.html] odpowiada plikowi HTML, o który przeglądarka zwróci się do serwera WWW w celu uzyskania klienta Flex</span>
+  </li>
+  <li><span style="color: #000000">plik [main.swf] to plik binarny klienta Flex, który zostanie osadzony w stronie HTML wysłanej do przeglądarki, a następnie uruchomiony przez wtyczkę Flash Player tej przeglądarki.</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Jesteśmy gotowi do uruchomienia klienta Flex. Najpierw musimy jednak skonfigurować niezbędne środowisko uruchomieniowe. Wróćmy do testowanej architektury klient-serwer:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000067B0000018EABC473A7.png" width="680" height="163" style="display:inline-block; margin:4px;width:17.997cm;height:4.316cm;" class="odt-zoomable" data-zoom-src="images/100000000000067B0000018EABC473A7.png" /></td></tr></table>
+
+<p><strong>Po stronie serwera</strong><span style="color: #000000">:</span></p>
+<ul>
+  <li><span style="color: #000000">uruchom usługę internetową ASP.NET [S]</span>
+  </li>
+</ul>
+
+<p><strong>Po stronie klienta</strong><span style="color: #000000">:</span></p>
+<ul>
+  <li><span style="color: #000000">uruchom serwer Apache, do którego zostanie skierowane żądanie dotyczące aplikacji Flex.</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">W tym przypadku korzystamy z narzędzia </span><em><span style="color: #000000">Wamp</span></em><span style="color: #000000">. Za pomocą tego narzędzia możemy przypisać alias do folderu [bin-debug] projektu Flex.</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000623000001A2C366DFEE.png" width="680" height="181" style="display:inline-block; margin:4px;width:17.997cm;height:4.787cm;" class="odt-zoomable" data-zoom-src="images/1000000000000623000001A2C366DFEE.png" /></td></tr></table>
+
+<ul>
+  <li><span style="color: #000000">Ikona Wamp znajduje się na dole ekranu [1]</span>
+  </li>
+  <li><span style="color: #000000">klikając lewym przyciskiem myszy na ikonę </span><i>Wamp</i><span style="color: #000000">, wybierz opcję </span><i>Apache </i><span style="color: #000000">[2] / </span><i>Alias Directories </i><span style="color: #000000">[3, 4]</span>
+  </li>
+  <li><span style="color: #000000">wybrać opcję [5]: </span><i>Dodaj alias</i>
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000061800000125D75876F3.png" width="680" height="128" style="display:inline-block; margin:4px;width:17.997cm;height:3.38cm;" class="odt-zoomable" data-zoom-src="images/100000000000061800000125D75876F3.png" /></td></tr></table>
+
+<ul>
+  <li><span style="color: #000000">w [6] nadać alias (dowolną nazwę) aplikacji internetowej, która ma zostać uruchomiona</span>
+  </li>
+  <li><span style="color: #000000">w [7] należy wskazać katalog główny aplikacji internetowej, która będzie nosiła ten alias: jest to folder [bin-debug] projektu Flex, który właśnie utworzyliśmy.</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Przypomnijmy strukturę folderu [bin-debug] projektu Flex:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000045600000123B5B0E906.png" width="555" height="146" style="display:inline-block; margin:4px;width:14.684cm;height:3.851cm;" class="odt-zoomable" data-zoom-src="images/100000000000045600000123B5B0E906.png" /></td></tr></table>
+
+<p><span style="color: #000000">Plik [main.html] to plik HTML aplikacji Flex. Dzięki aliasowi, który właśnie utworzyliśmy dla folderu [bin-debug], plik ten będzie dostępny poprzez URL i [http://localhost/pam-v10-flex-client-webservice/main.html]. Otwieramy go w przeglądarce wyposażonej we wtyczkę Flash Player w wersji 9 lub nowszej:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000064A000002023382231A.png" width="680" height="217" style="display:inline-block; margin:4px;width:17.997cm;height:5.745cm;" class="odt-zoomable" data-zoom-src="images/100000000000064A000002023382231A.png" /></td></tr></table>
+
+<ul>
+  <li><span style="color: #000000">w [1], plik URL z aplikacji Flex</span>
+  </li>
+  <li><span style="color: #000000">w [2] – lista pracowników, gdy wszystko działa poprawnie</span>
+  </li>
+  <li><span style="color: #000000">na [3] – wynik uzyskany po zatrzymaniu serwisu internetowego</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Być może zechcesz wyświetlić kod źródłowy otrzymanej strony HTML:</span></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#__codelineno-0-47">47</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="o">&lt;!--</span><span class="w"> </span><span class="n">zapisano</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="n">adresu</span><span class="w"> </span><span class="n">url</span><span class="o">=</span><span class="p">(</span><span class="mi">0014</span><span class="p">)</span><span class="n">about</span><span class="p">:</span><span class="n">internet</span><span class="w"> </span><span class="o">--&gt;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="o">&lt;</span><span class="n">html</span><span class="w"> </span><span class="n">lang</span><span class="o">=</span><span class="s">&quot;en&quot;</span><span class="o">&gt;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="o">&lt;!--</span><span class="w"> </span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="n">Smart</span><span class="w"> </span><span class="n">developers</span><span class="w"> </span><span class="n">always</span><span class="w"> </span><span class="n">View</span><span class="w"> </span><span class="n">Source</span><span class="p">.</span><span class="w"> </span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="n">This</span><span class="w"> </span><span class="n">application</span><span class="w"> </span><span class="n">was</span><span class="w"> </span><span class="n">built</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="nn">Adobe</span><span class="w"> </span><span class="n">Flex</span><span class="p">,</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">open</span><span class="w"> </span><span class="n">source</span><span class="w"> </span><span class="n">framework</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="k">for</span><span class="w"> </span><span class="n">building</span><span class="w"> </span><span class="n">rich</span><span class="w"> </span><span class="n">Internet</span><span class="w"> </span><span class="n">applications</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="k">get</span><span class="w"> </span><span class="n">delivered</span><span class="w"> </span><span class="n">via</span><span class="w"> </span><span class="n">the</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="n">Flash</span><span class="w"> </span><span class="n">Player</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">desktops</span><span class="w"> </span><span class="n">via</span><span class="w"> </span><span class="n">Adobe</span><span class="w"> </span><span class="n">AIR</span><span class="p">.</span><span class="w"> </span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="n">Learn</span><span class="w"> </span><span class="n">more</span><span class="w"> </span><span class="n">about</span><span class="w"> </span><span class="n">Flex</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">http</span><span class="p">:</span><span class="c1">//flex.org </span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="c1">// --&gt;</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="o">&lt;</span><span class="n">head</span><span class="o">&gt;</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="o">&lt;</span><span class="n">meta</span><span class="w"> </span><span class="n">http</span><span class="o">-</span><span class="n">equiv</span><span class="o">=</span><span class="s">&quot;Content-Type&quot;</span><span class="w"> </span><span class="n">content</span><span class="o">=</span><span class="s">&quot;text/html; charset=utf-8&quot;</span><span class="w"> </span><span class="o">/&gt;</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a>
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a><span class="o">&lt;!--</span><span class="w">   </span><span class="n">BEGIN</span><span class="w"> </span><span class="n">sekcja</span><span class="w"> </span><span class="n">wymagająca</span><span class="w"> </span><span class="n">historii</span><span class="w"> </span><span class="n">przeglądarki</span><span class="w"> </span><span class="o">--&gt;</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="o">&lt;</span><span class="n">link</span><span class="w"> </span><span class="n">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&quot;text/css&quot;</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="s">&quot;history/history.css&quot;</span><span class="w"> </span><span class="o">/&gt;</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="o">&lt;!--</span><span class="w">   </span><span class="n">END</span><span class="w"> </span><span class="n">Sekcja</span><span class="w"> </span><span class="n">wymagająca</span><span class="w"> </span><span class="n">historii</span><span class="w"> </span><span class="n">przeglądarki</span><span class="w"> </span><span class="o">--&gt;</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20"></a>
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="o">&lt;</span><span class="n">title</span><span class="o">&gt;&lt;/</span><span class="n">title</span><span class="o">&gt;</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="p">....</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="o">&lt;/</span><span class="n">head</span><span class="o">&gt;</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24"></a>
+<a id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="o">&lt;</span><span class="n">body</span><span class="w"> </span><span class="n">scroll</span><span class="o">=</span><span class="s">&quot;no&quot;</span><span class="o">&gt;</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="p">...</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27"></a><span class="o">&lt;</span><span class="n">noscript</span><span class="o">&gt;</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28"></a><span class="w">        </span><span class="o">&lt;</span><span class="kt">object</span><span class="w"> </span><span class="n">classid</span><span class="o">=</span><span class="s">&quot;clsid:D27CDB6E-AE6D-11cf-96B8-444553540000&quot;</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29"></a><span class="w">                        </span><span class="n">id</span><span class="o">=</span><span class="s">&quot;main&quot;</span><span class="w"> </span><span class="n">width</span><span class="o">=</span><span class="s">&quot;100%&quot;</span><span class="w"> </span><span class="n">height</span><span class="o">=</span><span class="s">&quot;100%&quot;</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30"></a><span class="w">                        </span><span class="n">codebase</span><span class="o">=</span><span class="s">&quot;http://fpdownload.macromedia.com/get/flashplayer/current/swflash.cab&quot;</span><span class="o">&gt;</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31"></a><span class="w">                        </span><span class="o">&lt;</span><span class="n">param</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s">&quot;movie&quot;</span><span class="w"> </span><span class="k">value</span><span class="o">=</span><span class="s">&quot;main.swf&quot;</span><span class="w"> </span><span class="o">/&gt;</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32"></a><span class="w">                        </span><span class="o">&lt;</span><span class="n">param</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s">&quot;quality&quot;</span><span class="w"> </span><span class="k">value</span><span class="o">=</span><span class="s">&quot;high&quot;</span><span class="w"> </span><span class="o">/&gt;</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33"></a><span class="w">                        </span><span class="o">&lt;</span><span class="n">param</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s">&quot;bgcolor&quot;</span><span class="w"> </span><span class="k">value</span><span class="o">=</span><span class="s">&quot;#869ca7&quot;</span><span class="w"> </span><span class="o">/&gt;</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34"></a><span class="w">                        </span><span class="o">&lt;</span><span class="n">param</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s">&quot;allowScriptAccess&quot;</span><span class="w"> </span><span class="k">value</span><span class="o">=</span><span class="s">&quot;sameDomain&quot;</span><span class="w"> </span><span class="o">/&gt;</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35"></a><span class="w">                        </span><span class="o">&lt;</span><span class="n">embed</span><span class="w"> </span><span class="n">src</span><span class="o">=</span><span class="s">&quot;main.swf&quot;</span><span class="w"> </span><span class="n">quality</span><span class="o">=</span><span class="s">&quot;high&quot;</span><span class="w"> </span><span class="n">bgcolor</span><span class="o">=</span><span class="s">&quot;#869ca7&quot;</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36"></a><span class="w">                                </span><span class="n">width</span><span class="o">=</span><span class="s">&quot;100%&quot;</span><span class="w"> </span><span class="n">height</span><span class="o">=</span><span class="s">&quot;100%&quot;</span><span class="w"> </span><span class="n">name</span><span class="o">=</span><span class="s">&quot;main&quot;</span><span class="w"> </span><span class="n">align</span><span class="o">=</span><span class="s">&quot;middle&quot;</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37"></a><span class="w">                                </span><span class="n">play</span><span class="o">=</span><span class="s">&quot;true&quot;</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38"></a><span class="w">                                </span><span class="n">loop</span><span class="o">=</span><span class="s">&quot;false&quot;</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39"></a><span class="w">                                </span><span class="n">quality</span><span class="o">=</span><span class="s">&quot;high&quot;</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40"></a><span class="w">                                </span><span class="n">allowScriptAccess</span><span class="o">=</span><span class="s">&quot;sameDomain&quot;</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41"></a><span class="w">                                </span><span class="n">type</span><span class="o">=</span><span class="s">&quot;application/x-shockwave-flash&quot;</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42"></a><span class="w">                                </span><span class="n">pluginspage</span><span class="o">=</span><span class="s">&quot;http://www.adobe.com/go/getflashplayer&quot;</span><span class="o">&gt;</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43"></a><span class="w">                        </span><span class="o">&lt;/</span><span class="n">embed</span><span class="o">&gt;</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44"></a><span class="w">        </span><span class="o">&lt;/</span><span class="kt">object</span><span class="o">&gt;</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45"></a><span class="o">&lt;/</span><span class="n">noscript</span><span class="o">&gt;</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46"></a><span class="o">&lt;/</span><span class="n">body</span><span class="o">&gt;</span>
+<a id="__codelineno-0-47" name="__codelineno-0-47"></a><span class="o">&lt;/</span><span class="n">html</span><span class="o">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li><span style="color: #000000">Treść strony zaczyna się w wierszu 25. Nie zawiera ona klasycznego kodu HTML, lecz obiekt (wiersz 28) typu „application/x-shockwave-flash” (wiersz 41). Jest to plik [main.swf] (wiersz 31), który można zobaczyć w folderze [bin-debug] projektu Flex. Jest to plik o znacznej wielkości: około 600 K dla tego prostego przykładu.</span>
+  </li>
+</ul>
+
+<h2 id="144-widok-nr-2">14.4. <span style="color: #4f81bd">Widok nr 2</span></h2>
+<p><span style="color: #000000">Dodamy nowy kontener typu </span><em>VBox</em> <span style="color: #000000">do bieżącego widoku:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000054C000002403DBDA8AE.png" width="678" height="288" style="display:inline-block; margin:4px;width:17.939cm;height:7.62cm;" class="odt-zoomable" data-zoom-src="images/100000000000054C000002403DBDA8AE.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004E30000028B88CECF5B.png" width="626" height="326" style="display:inline-block; margin:4px;width:16.551cm;height:8.613cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E30000028B88CECF5B.png" /></td></tr></table>
+
+<ul>
+  <li><span style="color: #000000">w [4,5], ustawiamy [main2.mxml]</span><span style="color: #000000"> jako nową aplikację domyślną. To właśnie ona będzie odtąd kompilowana.</span>
+  </li>
+  <li><span style="color: #000000">W [6] domyślna aplikacja jest oznaczona niebieską kropką.</span>
+  </li>
+</ul>
+
+<p>Kontener [1] wyświetli informacje dotyczące pracownika wybranego z listy rozwijanej [2]. Duplikujemy [main.xml] do [main2.xml] i [3], aby utworzyć nowy widok. Od tej pory będziemy pracować z [main2.xml].</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005100000019CE9CC2048.png" width="648" height="206" style="display:inline-block; margin:4px;width:17.145cm;height:5.45cm;" class="odt-zoomable" data-zoom-src="images/10000000000005100000019CE9CC2048.png" /></td></tr></table>
+
+<p>Zmianą wprowadzoną w poprzednim projekcie jest dodanie kontenera z wiersza 26 powyżej, który zawiera kod MXML z kontenera [1] widoku. Nadajemy mu identyfikator <em>employe</em>, aby móc nim sterować za pomocą kodu. Kontener ten musi bowiem dać się ukrywać i wyświetlać przy użyciu tej samej techniki, co wcześniej w przypadku obszaru komunikatu.</p>
+<p>Wróćmy do interfejsu widoku:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000032300000255B2445646.png" width="402" height="299" style="display:inline-block; margin:4px;width:10.624cm;height:7.899cm;" class="odt-zoomable" data-zoom-src="images/100000000000032300000255B2445646.png" /></td></tr></table>
+
+<p>Zaznaczmy różne kontenery nowych wyświetlanych informacji:</p>
+<ul>
+  <li><i>V1</i>: pionowy kontener zawierający wszystkie komponenty: etykieta <i>Employé</i>, [1] oraz poziome kontenery [H1] i [H2]
+  </li>
+  <li><i>H1</i>: poziomy kontener na informacje <i>Nom</i>, <i>Prénom</i>, <i>Adresse</i>
+  </li>
+  <li><i>V2</i>: pionowy element zawierający opis <i>Nom </i>oraz nazwisko pracownika.
+  </li>
+  <li><i>H2</i>: poziomy kontener na informacje <i>Ville</i>, <i>kod pocztowy</i>, <i>Indice</i>
+  </li>
+</ul>
+
+<p>Pełny kod kontenera „employe” wygląda następująco:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">employe</span><span style="color:#000000">&quot; width=&quot;</span><span style="color:#990000">100%</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;</span><span style="color:#990000">Employé</span><span style="color:#000000">&quot; fontSize=&quot;</span><span style="color:#990000">20</span><span style="color:#000000">&quot; color=&quot;</span><span style="color:#990000">#09F3EB</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:HBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> </span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;</span><span style="color:#990000">Nom</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> backgroundColor=&quot;</span><span style="color:#990000">#EECA05</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Text</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">lblNom</span><span style="color:#000000">&quot; minWidth=&quot;</span><span style="color:#990000">100</span><span style="color:#000000">&quot; minHeight=&quot;</span><span style="color:#990000">20</span><span style="color:#000000">&quot; fontFamily=&quot;</span><span style="color:#990000">Verdana</span><span style="color:#000000">&quot; textAlign=&quot;</span><span style="color:#990000">center</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> </span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;</span><span style="color:#990000">Prénom</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> backgroundColor=&quot;</span><span style="color:#990000">#EECA05</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Text</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">lblPreNom</span><span style="color:#000000">&quot; minWidth=&quot;</span><span style="color:#990000">100</span><span style="color:#000000">&quot; minHeight=&quot;</span><span style="color:#990000">20</span><span style="color:#000000">&quot; fontFamily=&quot;</span><span style="color:#990000">Verdana</span><span style="color:#000000">&quot; textAlign=&quot;</span><span style="color:#990000">center</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> </span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;</span><span style="color:#990000">Adresse</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> backgroundColor=&quot;</span><span style="color:#990000">#EECA05</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Text</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">lblAdresse</span><span style="color:#000000">&quot; minWidth=&quot;</span><span style="color:#990000">250</span><span style="color:#000000">&quot; minHeight=&quot;</span><span style="color:#990000">20</span><span style="color:#000000">&quot; fontFamily=&quot;</span><span style="color:#990000">Verdana</span><span style="color:#000000">&quot; textAlign=&quot;</span><span style="color:#990000">center</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:HBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:HBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> </span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;</span><span style="color:#990000">Ville</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> backgroundColor=&quot;</span><span style="color:#990000">#EECA05</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Text</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">lblVille</span><span style="color:#000000">&quot; minWidth=&quot;</span><span style="color:#990000">100</span><span style="color:#000000">&quot; minHeight=&quot;</span><span style="color:#990000">20</span><span style="color:#000000">&quot; fontFamily=&quot;</span><span style="color:#990000">Verdana</span><span style="color:#000000">&quot; textAlign=&quot;</span><span style="color:#990000">center</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> </span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;</span><span style="color:#990000">Code Postal</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> backgroundColor=&quot;</span><span style="color:#990000">#EECA05</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Text</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">lblCodePostal</span><span style="color:#000000">&quot; minWidth=&quot;</span><span style="color:#990000">70</span><span style="color:#000000">&quot; minHeight=&quot;</span><span style="color:#990000">20</span><span style="color:#000000">&quot; fontFamily=&quot;</span><span style="color:#990000">Verdana</span><span style="color:#000000">&quot; textAlign=&quot;</span><span style="color:#990000">center</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> </span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Label</span><span style="color:#000000"> text=&quot;</span><span style="color:#990000">Indice</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:VBox</span><span style="color:#000000"> backgroundColor=&quot;</span><span style="color:#990000">#EECA05</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:Text</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">lblIndice</span><span style="color:#000000">&quot; minWidth=&quot;</span><span style="color:#990000">20</span><span style="color:#000000">&quot; minHeight=&quot;</span><span style="color:#990000">20</span><span style="color:#000000">&quot; fontFamily=&quot;</span><span style="color:#990000">Verdana</span><span style="color:#000000">&quot; textAlign=&quot;</span><span style="color:#990000">center</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:HBox&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;/mx:VBox&gt;</span></span></span>
+</code></pre></div>
+
+<p>Kod jest zrozumiały sam w sobie. Wyjaśnijmy pokrótce działanie kontenera pionowego wyświetlającego na przykład nazwisko pracownika:</p>
+<ul>
+  <li>wiersze 4–9: kontener pionowy
+  </li>
+  <li>wiersz 5: etykieta <i>Nom</i>
+  </li>
+  <li>wiersze 6–8: kontener pionowy, który wyświetli imię i nazwisko pracownika (wiersz 7).  Chcemy nadać inny kolor tła polom wyświetlającym informacje o pracowniku. Komponent <i>Text </i>nie oferuje takiej możliwości (a może po prostu źle szukałem). Można ustawić kolor tła kontenera. Dlatego właśnie został on tutaj użyty.
+  </li>
+  <li>wiersz 7: komponent <i>Text, </i>który wyświetli imię i nazwisko pracownika. Ustawiamy dla niego minimalną wysokość i szerokość.
+  </li>
+</ul>
+
+<p>Wykorzystamy kontener „employe” do wyświetlania informacji o pracowniku wybranym przez użytkownika z listy rozwijanej pracowników, niezależnie od przycisku [Salaire], którego rolą będzie później obliczenie wynagrodzenia po wprowadzeniu wszystkich niezbędnych informacji.</p>
+<p>Aby obsłużyć zmianę wyboru w liście rozwijanej „employes”, jej kod MXML zmienia się w następujący sposób:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:ComboBox</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">cmbEmployes</span><span style="color:#000000">&quot; dataProvider=&quot;</span><span style="color:#990000">{</span><span style="color:#000000">employes</span><span style="color:#990000">}</span><span style="color:#000000">&quot; labelFunction=&quot;</span><span style="color:#990000">displayEmploye</span><span style="color:#000000">&quot; change=&quot;displayInfosEmploye();&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+</code></pre></div>
+
+<p>Zdarzenie <strong>„change”</strong> jest wysyłane przez listę rozwijaną, gdy użytkownik zmienia swój wybór. Obsługą tego zdarzenia zajmie się metoda <strong>displayInfosEmploye</strong>.</p>
+<p>Przypomnijmy metody udostępniane przez zdalną usługę internetową:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">    // lista wszystkich tożsamości pracowników </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#2b91af">Employe</span>[] GetAllIdentitesEmployes();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    // ------- obliczenie wynagrodzenia </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">public</span> <span style="color:#2b91af">FeuilleSalaire</span> GetSalaire(<span style="color:#0000ff">string</span> ss, <span style="color:#0000ff">double</span> heuresTravaillees, <span style="color:#0000ff">int</span> joursTravailles);</span></span>
+</code></pre></div>
+
+<p>Chcemy tutaj wyświetlić informacje (nazwisko, imię itp.) o pracowniku wybranym z listy rozwijanej. Serwis internetowy nie udostępnia metody pozwalającej na uzyskanie tych danych. Niemniej jednak możemy skorzystać z metody <em>GetSalaire</em>, przekazując numer SS wybranego pracownika oraz wartość 0 dla liczby przepracowanych godzin i dni. Zostanie wykonane zbędne obliczenie wynagrodzenia, ale metoda <em>GetSalaire</em> zwróci nam obiekt typu <em>FeuilleSalaire,</em> w którym znajdziemy potrzebne nam informacje.</p>
+<p>Obecna deklaracja serwisu internetowego została zmodyfikowana w celu uwzględnienia definicji metody <em>GetSalaire</em>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:WebService</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">pam</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        wsdl=&quot;</span><span style="color:#990000">http://localhost:1077/Service1.asmx?WSDL</span><span style="color:#000000">&quot; </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        fault=&quot;wsFault(event);&quot; </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        showBusyCursor=&quot;</span><span style="color:#990000">true</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:operation</span><span style="color:#000000"> </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            name=&quot;</span><span style="color:#990000">GetAllIdentitesEmployes</span><span style="color:#000000">&quot; </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            result=&quot;loadEmployesCompleted(event)&quot; </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            fault=&quot;loadEmployesFault(event);&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:request/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:operation&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:operation</span><span style="color:#000000"> name=&quot;</span><span style="color:#990000">GetSalaire</span><span style="color:#000000">&quot; </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            result=&quot;getSalaireCompleted(event)&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            fault=&quot;getSalaireFault(event);&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:request&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;ss&gt;</span><span style="color:#000000">{employes.getItemAt(cmbEmployes.selectedIndex).SS}</span><span style="color:#0000ff">&lt;/ss&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">              </span><span style="color:#0000ff">&lt;heuresTravaillees&gt;</span><span style="color:#000000">{heuresTravaillees}</span><span style="color:#0000ff">&lt;/heuresTravaillees&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">              </span><span style="color:#0000ff">&lt;joursTravailles&gt;</span><span style="color:#000000">{joursDeTravail}</span><span style="color:#0000ff">&lt;/joursTravailles&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:request&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:operation&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;/mx:WebService&gt;</span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersze 11–19: definicja metody <i>GetSalaire </i>usługi internetowej
+  </li>
+  <li>wiersz 12: definiuje metodę, która ma zostać wykonana w przypadku pomyślnego wywołania metody <i>GetSalaire</i>
+  </li>
+  <li>wiersz 13: definiuje metodę, która ma zostać wykonana w przypadku niepowodzenia wywołania metody <i>GetSalaire</i>
+  </li>
+  <li>wiersze 14–18: metoda <i>GetSalaire </i>oczekuje trzech parametrów. Są one zdefiniowane wewnątrz tagu &lt;<i>mx:request</i>&gt; w postaci <b>&lt;param1&gt;wartość1&lt;/param1&gt;</b>. Identyfikator <b>param1 </b>nie może być dowolny. Należy użyć nazw oczekiwanych przez serwis internetowy:
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000501000001601C3F3008.png" width="641" height="176" style="display:inline-block; margin:4px;width:16.947cm;height:4.657cm;" class="odt-zoomable" data-zoom-src="images/1000000000000501000001601C3F3008.png" /></td></tr></table>
+
+<ul>
+  <li>w [1] – strona serwisu internetowego [http://localhost:1077/Service1.asmx]
+  </li>
+  <li>w [2], link do strony testowej metody [GetSalaire]
+  </li>
+  <li>w [3] – parametry oczekiwane przez metodę. <b>To właśnie te nazwy </b>należy użyć jako tagi potomne tagu &lt;<i>mx:request</i>&gt;.
+  </li>
+</ul>
+
+<p>Wróćmy do deklaracji serwisu internetowego:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:operation</span><span style="color:#000000"> name=&quot;</span><span style="color:#990000">GetSalaire</span><span style="color:#000000">&quot; </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            result=&quot;getSalaireCompleted(event)&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            fault=&quot;getSalaireFault(event);&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:request&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;ss&gt;</span><span style="color:#000000">{employes.getItemAt(cmbEmployes.selectedIndex).SS}</span><span style="color:#0000ff">&lt;/ss&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">              </span><span style="color:#0000ff">&lt;heuresTravaillees&gt;</span><span style="color:#000000">{heuresTravaillees}</span><span style="color:#0000ff">&lt;/heuresTravaillees&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">              </span><span style="color:#0000ff">&lt;joursTravailles&gt;</span><span style="color:#000000">{joursDeTravail}</span><span style="color:#0000ff">&lt;/joursTravailles&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:request&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;/mx:operation&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 5: parametr <b>ss</b>. Przypomnijmy, że podczas uruchomienia aplikacji Flex tablica wszystkich pracowników została zapisana w zmiennej <b>„employes” </b>typu <i>ArrayCollection</i>.
+    <ul>
+      <li><i>employes.getItemAt(i)</i>: to pracownik nr i z tablicy
+      </li>
+      <li><i>employes.getItemAt(i).</i><i><b>SS</b></i>: to numer ubezpieczenia społecznego tego pracownika.
+      </li>
+      <li><i>cmbEmployes.selectedIndex</i>: to numer elementu wybranego z listy rozwijanej pracowników <i>cmbemployes</i>.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Skąd wiadomo, że <strong>SS</strong> jest numerem ubezpieczenia społecznego pracownika? Aby to ustalić, należy powrócić do odpowiedzi wysłanej przez metodę <em>GetAllIdentitesEmployes</em>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005D8000001F6CD2D90E4.png" width="680" height="228" style="display:inline-block; margin:4px;width:17.997cm;height:6.038cm;" class="odt-zoomable" data-zoom-src="images/10000000000005D8000001F6CD2D90E4.png" /></td></tr></table>
+
+<ul>
+  <li>w [1], strona serwisu internetowego [Service.asmx]
+  </li>
+  <li>w [2], link do strony testowej metody [GetAllIdentitesEmployes]
+  </li>
+  <li>na [3], test został przeprowadzony. Nie oczekuje się żadnych parametrów.
+  </li>
+  <li>w [4]: odpowiedź XML zawiera tabelę pracowników. To właśnie ta tabela została zapisana w zmiennej <i>employes</i>. W [5] widać, że <b>SS </b>jest rzeczywiście tagiem używanym do przechowywania numeru ubezpieczenia społecznego.
+  </li>
+</ul>
+
+<p>Zakończmy analizę serwisu internetowego:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">&lt;mx:operation</span><span style="color:#000000"> name=&quot;</span><span style="color:#990000">GetSalaire</span><span style="color:#000000">&quot; </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            result=&quot;getSalaireCompleted(event)&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            fault=&quot;getSalaireFault(event);&quot;</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;mx:request&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;ss&gt;</span><span style="color:#000000">{employes.getItemAt(cmbEmployes.selectedIndex).SS}</span><span style="color:#0000ff">&lt;/ss&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">              </span><span style="color:#0000ff">&lt;heuresTravaillees&gt;</span><span style="color:#000000">{heuresTravaillees}</span><span style="color:#0000ff">&lt;/heuresTravaillees&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">              </span><span style="color:#0000ff">&lt;joursTravailles&gt;</span><span style="color:#000000">{joursDeTravail}</span><span style="color:#0000ff">&lt;/joursTravailles&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">&lt;/mx:request&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;/mx:operation&gt;</span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 6: liczba przepracowanych godzin zostanie podana przez zmienną <b>heuresTravaillees</b>
+  </li>
+  <li>wiersz 6: liczba przepracowanych dni zostanie podana przez zmienną <b>joursDeTravail</b>
+  </li>
+</ul>
+
+<p>Zmienne te należy zadeklarować w tagu &lt;<em>mx:Script</em>&gt; wraz z atrybutem <strong>[Bindable],</strong> który umożliwia odwołanie się do nich przez komponenty MXML (wiersze 7–10 poniżej).</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#006633">&lt;mx:Script&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &lt;![CDATA[</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// dane</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            [</span><span style="font-weight:bold;color:#0033ff">Bindable</span><span style="color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> employes : ArrayCollection;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            [</span><span style="font-weight:bold;color:#0033ff">Bindable</span><span style="color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> heuresTravaillees:Number;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            [</span><span style="font-weight:bold;color:#0033ff">Bindable</span><span style="color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> joursDeTravail:int;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;/mx:Script&gt;</span></span>
+</code></pre></div>
+
+<p>Kod zarządzania zdarzeniami widoku zmienia się w następujący sposób:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-markdown">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;mx:Script&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        &lt;![CDATA[</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.rpc.events.FaultEvent;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.collections.ArrayCollection;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">import</span><span style="color:#000000"> mx.rpc.events.ResultEvent;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// dane</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            [</span><span style="font-weight:bold;color:#0033ff">Bindable</span><span style="color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> employes : ArrayCollection;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            [</span><span style="font-weight:bold;color:#0033ff">Bindable</span><span style="color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> heuresTravaillees:Number;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            [</span><span style="font-weight:bold;color:#0033ff">Bindable</span><span style="color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> joursDeTravail:int;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> init():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// odnotowuje się wysokość i szerokość # bloków</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                employeHeight=employe.height;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                employeWidth=employe.width;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// ukrywanie niektórych elementów</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                hideEmploye();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> displayInfosEmploye():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// formularz</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                hideEmploye();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// obliczamy fikcyjne wynagrodzenie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                heuresTravaillees=0;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                joursDeTravail=0;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                pam.GetSalaire.send();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> getSalaireCompleted(event:ResultEvent):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-style:italic;color:#009900">...</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> getSalaireFault(event:FaultEvent):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-style:italic;color:#009900">...</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// widoki częściowe -------------------------------------------------</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> employeHeight:int;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> employeWidth:int;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> hideEmploye():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            employe.height=0;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            employe.width=0;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> showEmploye():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            employe.height=employeHeight;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            employe.width=employeWidth;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ]]&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#006633">&lt;/mx:Script&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 15: metoda <b>init </b>wykonywana podczas uruchamiania aplikacji Flex zapamiętuje wysokość i szerokość pionowego kontenera <i>employe</i>, aby móc go przywrócić (wiersze 50–53) po jego ukryciu (wiersze 45–48).
+  </li>
+  <li>wiersz 24: metoda <b>displayInfosEmploye </b>jest wywoływana, gdy użytkownik zmienia wybór w polu kombi pracowników.
+  </li>
+  <li>wiersz 26: kontener <i>employe </i>jest ukrywany, jeśli był widoczny
+  </li>
+  <li>wiersz 30: metoda <i>GetSalaire </i>serwisu internetowego jest wywoływana asynchronicznie. Wiadomo, że oczekuje ona trzech parametrów:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;ss&gt;</span><span style="color:#000000">{employes.getItemAt(cmbEmployes.selectedIndex).SS}</span><span style="color:#0000ff">&lt;/ss&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">              </span><span style="color:#0000ff">&lt;heuresTravaillees&gt;</span><span style="color:#000000">{heuresTravaillees}</span><span style="color:#0000ff">&lt;/heuresTravaillees&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">              </span><span style="color:#0000ff">&lt;joursTravailles&gt;</span><span style="color:#000000">{joursDeTravail}</span><span style="color:#0000ff">&lt;/joursTravailles&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li><span style="color: #000000">wiersz 1: parametrem </span><b><span style="color: #000000">ss </span></b><span style="color: #000000">będzie numer SS pracownika wybranego z listy rozwijanej pracowników</span>
+  </li>
+  <li><span style="color: #000000">wiersz 2: metoda </span><i><span style="color: #000000">displayInfosEmploye </span></i><span style="color: #000000">nadaje zmiennej </span><b><span style="color: #000000">heuresTravaillees </span></b><span style="color: #000000">(wiersz 28) wartość 0</span>
+  </li>
+  <li><span style="color: #000000">wiersz 3: metoda </span><i><span style="color: #000000">displayInfosEmploye </span></i><span style="color: #000000">przypisuje wartość 0 do zmiennej </span><b><span style="color: #000000">joursDeTravail </span></b><span style="color: #000000">(wiersz 29)</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Metoda </span><em><span style="color: #000000">GetSalaireCompleted </span></em><span style="color: #000000">jest wykonywana, jeśli metoda </span><em><span style="color: #000000">GetSalaire </span></em><span style="color: #000000">serwisu internetowego zakończy się pomyślnie:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> getSalaireCompleted(event:ResultEvent):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// ukrywanie komunikatu o błędzie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                hideMsg();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// otrzymuje się odcinek wypłaty</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> feuilleSalaire:Object=event.result;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// wyświetlanie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblNom.text=feuilleSalaire.Employe.Nom;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblPreNom.text=feuilleSalaire.Employe.Prenom;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblAdresse.text=feuilleSalaire.Employe.Adresse;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblVille.text=feuilleSalaire.Employe.Ville;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblCodePostal.text=feuilleSalaire.Employe.CodePostal;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblIndice.text=feuilleSalaire.Employe.Indice;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                showEmploye();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+</code></pre></div>
+
+<ul>
+  <li><span style="color: #000000">wiersz 3: ukrywa się pole komunikatu na wypadek, gdyby było wyświetlane.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 5: pobieramy arkusz wynagrodzeń zwrócony przez metodę </span><i><span style="color: #000000">GetSalaire</span></i>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Aby dowiedzieć się, co dokładnie zwraca metoda </span><em><span style="color: #000000">GetSalaire</span></em><span style="color: #000000">, wracamy do strony serwisu internetowego:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000500000003AA1CB631DF.png" width="640" height="469" style="display:inline-block; margin:4px;width:16.933cm;height:12.409cm;" class="odt-zoomable" data-zoom-src="images/1000000000000500000003AA1CB631DF.png" /></td></tr></table>
+
+<ul>
+  <li><span style="color: #000000">w [1], strona serwisu internetowego [Service.asmx]</span>
+  </li>
+  <li><span style="color: #000000">w [2], link prowadzący do strony testowej metody [GetSalaire]</span>
+  </li>
+  <li><span style="color: #000000">w [3] podaje się parametry</span>
+  </li>
+  <li><span style="color: #000000">w [4] – uzyskany wynik XML.</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Wróćmy do metody </span><em><span style="color: #000000">getSalaireCompleted</span></em><span style="color: #000000">:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> getSalaireCompleted(event:ResultEvent):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// ukrywanie komunikatu o błędzie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                hideMsg();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// otrzymuje się odcinek wypłaty</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> feuilleSalaire:Object=event.result;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// wyświetlanie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblNom.text=feuilleSalaire.Employe.Nom;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblPreNom.text=feuilleSalaire.Employe.Prenom;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblAdresse.text=feuilleSalaire.Employe.Adresse;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblVille.text=feuilleSalaire.Employe.Ville;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblCodePostal.text=feuilleSalaire.Employe.CodePostal;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                lblIndice.text=feuilleSalaire.Employe.Indemnites.Indice;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                showEmploye();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li><span style="color: #000000">wiersz 5: </span><i><span style="color: #000000">feuilleSalaire=event.result </span></i><span style="color: #000000">reprezentuje przepływ XML [4] zwrócony przez metodę </span><i><span style="color: #000000">GetSalaire.</span></i><span style="color: #000000"> Na podstawie tego strumienia widać, że:</span>
+    <ul>
+      <li><i><span style="color: #000000">feuilleSalaire.Employe </span></i><span style="color: #000000">to strumień XML dotyczący pracownika</span>
+      </li>
+      <li><i><span style="color: #000000">feuilleSalaire.Employe.Nom </span></i><span style="color: #000000">to imię i nazwisko tego pracownika</span>
+      </li>
+      <li><span style="color: #000000">...</span>
+      </li>
+    </ul>
+  </li>
+  <li><span style="color: #000000">wiersze 7–12: strumień XML </span><i><span style="color: #000000">feuilleSalaire </span></i><span style="color: #000000">jest wykorzystywany do wypełnienia różnych pól kontenera </span><b><span style="color: #000000">„pracownik</span></b><span style="color: #000000">”.</span>
+  </li>
+  <li><span style="color: #000000">wiersz 13: wyświetlany jest kontener </span><b><span style="color: #000000">„employe</span></b><span style="color: #000000">”.</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Metoda getSalaireFault jest wykonywana, jeśli metoda </span><em><span style="color: #000000">GetSalaire </span></em><span style="color: #000000">serwisu internetowego zakończy się niepowodzeniem:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> getSalaireFault(event:FaultEvent):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// wyświetlanie komunikatu o błędzie</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                msg.text=event.fault.message;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// formularz</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                showMsg();            </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 3: komunikat o błędzie <i>event.fault.message </i>jest umieszczany w polu komunikatu
+  </li>
+  <li>wiersz 5: pole komunikatu jest wyświetlane
+  </li>
+</ul>
+
+<p>Na tym kończą się zmiany niezbędne dla tej nowej wersji. Po zapisaniu pliku, o ile jest on poprawnie skompilowany, wersja wykonywalna zostanie wygenerowana w folderze [bin-debug] projektu:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000CC000000F11183FBAF.png" width="144" height="169" style="display:inline-block; margin:4px;width:3.799cm;height:4.461cm;" class="odt-zoomable" data-zoom-src="images/10000000000000CC000000F11183FBAF.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Powyżej [main2.html] to strona HTML, która zawiera plik binarny aplikacji Flex [main2.swf], który zostanie uruchomiony przez Flash Player.</p>
+<p>Możemy przetestować tę nową wersję:</p>
+<ul>
+  <li>należy uruchomić usługę internetową ASP.NET
+  </li>
+  <li>należy uruchomić serwer Apache dla klienta Flex
+  </li>
+</ul>
+
+<p>Zakładając, że alias [pam-v10-flex-client-webservice] używany w poprzedniej wersji nadal istnieje, w przeglądarce należy zwrócić się do serwera Apache z żądaniem URL lub [http://localhost/pam-v10-flex-client-webservice/main2.html]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000059D00000174A82A01B1.png" width="680" height="176" style="display:inline-block; margin:4px;width:17.997cm;height:4.658cm;" class="odt-zoomable" data-zoom-src="images/100000000000059D00000174A82A01B1.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000031E000001A3D1689F08.png" width="399" height="210" style="display:inline-block; margin:4px;width:10.557cm;height:5.544cm;" class="odt-zoomable" data-zoom-src="images/100000000000031E000001A3D1689F08.png" /></td></tr></table>
+
+<ul>
+  <li>w [1], żądany plik URL
+  </li>
+  <li>na [2], lista pracowników
+  </li>
+  <li>w [3], zmieniamy wybór w liście rozwijanej, aby wywołać zdarzenie <i>change</i>
+  </li>
+  <li>w [4], uzyskany wynik: karta <i>Justine Laverti</i>.
+  </li>
+</ul>
+
+<h2 id="145-widok-nr-3">14.5. <span style="color: #4f81bd">Widok nr 3</span></h2>
+<p>Widok nr 3 odpowiada za sprawdzanie poprawności formularza. Tutaj sprawdzane jest wyłącznie pole wprowadzania danych <em>„txtHeuresTravaillees</em>”. Dopóki formularz jest nieprawidłowy, przycisk <em>„btnSalaire</em>” pozostanie nieaktywny.</p>
+<p>Aby dodać tę funkcjonalność, duplikujemy [main2.mxml] w [main3.mxml]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014A00000110FA84D79D.png" width="165" height="136" style="display:inline-block; margin:4px;width:4.366cm;height:3.598cm;" class="odt-zoomable" data-zoom-src="images/100000000000014A00000110FA84D79D.png" /></td></tr></table>
+
+<p>Od tej pory będziemy pracować z komponentem [main3.mxml], który ustanowimy jako domyślny (patrz ten projekt, paragraf<a href="#v13-application-par-defaut"><u><span style="color: #0563c1"> 14.4</span></u></a>). Najpierw dodajemy atrybut do komponentu <em>„txtHeuresTravaillees</em>”:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:TextInput</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">txtHeuresTravaillees</span><span style="color:#000000">&quot; change=&quot;validateForm(event)&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+</code></pre></div>
+
+<p>Za każdym razem, gdy zmienia się zawartość pola wprowadzania danych „<em>txtHeuresTravaillees</em>”, wywoływana jest metoda <em>validateForm</em>. Jest to metoda lokalna napisana przez programistę. W tej metodzie moglibyśmy sprawdzić, czy zawartość pola wprowadzania <em>danych</em> „txtHeuresTravaillees” jest rzeczywiście dodatnią liczbą całkowitą. Postąpimy jednak inaczej, wykorzystując komponent walidacyjny:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:NumberValidator</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">heuresTravailleesValidator</span><span style="color:#000000">&quot; source=&quot;</span><span style="color:#990000">{</span><span style="color:#000000">txtHeuresTravaillees</span><span style="color:#990000">}</span><span style="color:#000000">&quot; property=&quot;t</span><span style="color:#990000">ext</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    precision=&quot;</span><span style="color:#990000">2</span><span style="color:#000000">&quot; allowNegative=&quot;</span><span style="color:#990000">false</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    invalidCharError=&quot;</span><span style="color:#990000">Caractères invalides</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    precisionError=&quot;</span><span style="color:#990000">Deux chiffres au plus après la virgule</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    negativeError=&quot;</span><span style="color:#990000">Le nombre d&#x27;heures doit être positif ou nul</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    invalidFormatCharsError=&quot;</span><span style="color:#990000">Format invalide</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    required=&quot;</span><span style="color:#990000">true</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">requiredFieldError=&quot;</span><span style="color:#990000">Donnée requise</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 1: komponent &lt;<i>mx:NumberValidator</i>&gt; pozwala sprawdzić, czy inny komponent zawiera liczbę całkowitą lub rzeczywistą.
+  </li>
+  <li>wiersz 1: atrybut <i>id </i>nadaje identyfikator komponentowi.
+  </li>
+  <li>wiersz 1: <i>source </i>to identyfikator komponentu sprawdzanego przez komponent <i>NumberValidator</i>. W tym przypadku sprawdzane jest pole wprowadzania danych <i>„txtHeuresTravaillees</i>”.
+  </li>
+  <li>wiersz 1: <i>property </i>to nazwa właściwości komponentu <i>source</i>, która zawiera wartość podlegającą weryfikacji. Ostatecznie weryfikowana jest wartość <i>source.property</i>, w tym przypadku <i>txtHeuresTravaillees.text</i>.
+  </li>
+  <li>wiersz 2: <i>precision </i>określa maksymalną liczbę dozwolonych miejsc po przecinku. <i>precision=0 </i>sprawdza, czy wprowadzona liczba jest liczbą całkowitą.
+  </li>
+  <li>wiersz 2: <i>allowNegative </i>określa, czy liczby ujemne są dozwolone, czy nie
+  </li>
+  <li>wiersz 7: <i>required </i>określa, czy wprowadzenie danych jest obowiązkowe, czy nie.
+  </li>
+</ul>
+
+<p>Gdy warunek walidacji nie jest spełniony, w dymku obok błędnego elementu wyświetlany jest komunikat o błędzie. Domyślnie komunikaty te są w języku angielskim. Istnieje możliwość samodzielnego zdefiniowania tych komunikatów:</p>
+<ul>
+  <li>(ciąg dalszy)
+    <ul>
+      <li><i><span style="color: #000000">invalidCharError</span></i><span style="color: #000000">: komunikat o błędzie, gdy tekst zawiera znak, który nie może występować w liczbie</span>
+      </li>
+      <li><i><span style="color: #000000">precisionError</span></i><span style="color: #000000">: komunikat o błędzie, gdy liczba miejsc po przecinku jest nieprawidłowa w stosunku do atrybutu </span><i><span style="color: #000000">precision</span></i>
+      </li>
+      <li><i><span style="color: #000000">negativeError</span></i><span style="color: #000000">: komunikat o błędzie, gdy liczba jest ujemna, mimo że atrybut allowNegative ma wartość „false”</span>
+      </li>
+      <li><i><span style="color: #000000">requiredFieldError</span></i><span style="color: #000000">: komunikat o błędzie pojawiający się, gdy nie wprowadzono danych, mimo że ustawiono atrybut requiredField=&quot;true&quot;</span>
+      </li>
+      <li><i><span style="color: #000000">invalidFormatCharsError</span></i><span style="color: #000000">: komunikat o błędzie, gdy tekst zawiera nieprawidłowe znaki lub ma nieprawidłowy format?</span>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Wróćmy do komponentu „<em>txtHeuresTravaillees</em>”:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;mx:TextInput</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">txtHeuresTravaillees</span><span style="color:#000000">&quot; change=&quot;validateForm(event)&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+</code></pre></div>
+
+<p>Metoda <em>validateForm</em> mogłaby wyglądać następująco w tagu &lt;<em>mx:Script</em>&gt;:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> validateForm(event:Event):</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000"> </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        {                    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// zatwierdzamy przepracowane godziny</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#6699cc">var</span><span style="color:#000000"> evt:ValidationResultEvent = heuresTravailleesValidator.validate();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// potwierdzenie zakończone sukcesem?</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            btnSalaire.enabled=evt.type==ValidationResultEvent.VALID;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 4: uruchamiany jest walidator „<i>heuresTravailleesValidator</i>”. Zwraca on wynik typu <i>ValidationResultEvent</i>.
+  </li>
+  <li>wiersz 6: <i>evt.type </i>jest typu <i>String </i>i określa typ zdarzenia. <i>evt.type </i>może przyjmować dwie wartości dla typu <i>ValidationResultEvent: </i>„invalid” lub „valid”, reprezentowane przez stałe <i>ValidationResultEvent.INVALID </i>i <i>ValidationResultEvent.VALID.</i> Jeśli w wierszu 4 walidacja zakończyła się powodzeniem, wartość <i>evt.type </i>musi wynosić <i>ValidationResultEvent.VALID. </i>W takim przypadku przycisk <i>btnSalaire </i>jest aktywny, w przeciwnym razie jest nieaktywny.
+  </li>
+</ul>
+
+<p>To wystarczy do sprawdzenia poprawności godzin przepracowanych.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000175000001C1424117BB.png" width="187" height="225" style="display:inline-block; margin:4px;width:4.935cm;height:5.941cm;" class="odt-zoomable" data-zoom-src="images/1000000000000175000001C1424117BB.png" /></td></tr></table>
+
+<p>Powyżej kompilacja projektu wygenerowała pliki [main3.html] i [main3.swf]. Wywołujemy pliki URL i [http://localhost/pam-v10-flex-client-webservice/main3.html] w przeglądarce i sprawdzamy różne przypadki błędów:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005BC00000093700C8222.png" width="680" height="68" style="display:inline-block; margin:4px;width:17.997cm;height:1.803cm;" class="odt-zoomable" data-zoom-src="images/10000000000005BC00000093700C8222.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005AD000000A75E5B9FE6.png" width="680" height="78" style="display:inline-block; margin:4px;width:17.997cm;height:2.069cm;" class="odt-zoomable" data-zoom-src="images/10000000000005AD000000A75E5B9FE6.png" /></td></tr></table>
+
+<ul>
+  <li>pola z błędami mają czerwoną ramkę [1, 2, 3], a pola poprawne – niebieską ramkę [4].
+  </li>
+  <li>W przypadku [4] należy zauważyć, że przycisk [Salaire] jest aktywny, ponieważ liczba przepracowanych godzin jest prawidłowa.
+  </li>
+</ul>
+
+<h2 id="146-widok-nr-4">14.6. <span style="color: #4f81bd">Widok nr 4</span></h2>
+<p>Widok nr 4 stanowi zakończenie formularza obliczania wynagrodzenia. W tym celu powielamy [main3.xml] do [main4.xml] i od tej pory pracujemy z <em>main4</em>, który ustawiamy jako domyślny (patrz punkt<a href="#v13-application-par-defaut"><u><span style="color: #0563c1"> 14.4</span></u></a>).</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005D1000002159955DAA4.png" width="680" height="243" style="display:inline-block; margin:4px;width:17.997cm;height:6.442cm;" class="odt-zoomable" data-zoom-src="images/10000000000005D1000002159955DAA4.png" /></td></tr></table>
+
+<p>Zmiany wprowadzone w plikach [main4.xml] i [1] są następujące:</p>
+<ul>
+  <li>do widoku [2] dodano nowy kontener pionowy w celu wyświetlania elementów wynagrodzenia pracownika
+  </li>
+  <li>dodano komponent umożliwiający formatowanie wartości pieniężnych w widoku [3]
+  </li>
+  <li>wyświetlanie składników wynagrodzenia jest obsługiwane przez menedżera powiązanego ze zdarzeniem „kliknięcie” przycisku <i>„btnSalaire</i>”.
+  </li>
+</ul>
+
+<p>Widok zmienia się w następujący sposób:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003A4000002173759CC42.png" width="466" height="268" style="display:inline-block; margin:4px;width:12.33cm;height:7.078cm;" class="odt-zoomable" data-zoom-src="images/10000000000003A4000002173759CC42.png" /></td></tr></table>
+
+<p>Nowy kontener działa na tej samej zasadzie co poprzedni. Jest to kontener pionowy <em>VBox</em> [V1] zawierający cztery kontenery poziome <em>HBox</em> [Hi]. Pojemniki poziome o numerach od H1 do H3 składają się z pojemników pionowych zawierających dwa napisy, z których drugi znajduje się z kolei w pojemniku pionowym, aby zapewnić kolor tła.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<p><strong>Pytanie 1</strong>: napisz kontener wynagrodzenia. Będzie on dalej nazywany <em>complements.</em></p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<p><strong>Zadanie 2</strong>: Napisz metody umożliwiające ukrywanie/wyświetlanie kontenera <em>complements</em>. Skorzystaj z rozwiązania zastosowanego wcześniej dla kontenera <em>employe</em>.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>Przypisujemy procedurę obsługi do zdarzenia „click” przycisku „btnSalaire”:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#0000ff">&lt;mx:Button</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">btnSalaire</span><span style="color:#000000">&quot; label=&quot;</span><span style="color:#990000">Salaire</span><span style="color:#000000">&quot; click=&quot;calculerSalaire()&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+</code></pre></div>
+
+<p>Metoda <em>calculerSalaire</em> wygląda następująco:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#0033ff">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#339966">function</span><span style="color:#000000"> calculerSalaire():</span><span style="font-weight:bold;color:#0033ff">void</span><span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// przygotowanie formularza</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                affichageSalaire=</span><span style="font-weight:bold;color:#0033ff">true</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                msg.text=</span><span style="font-weight:bold;color:#990000">&quot;&quot;</span><span style="color:#000000">;                </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// parametry obliczania wynagrodzenia</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                heuresTravaillees=Number(txtHeuresTravaillees.text);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                joursDeTravail=int(joursTravailles.value);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#000000">// wniosek o wynagrodzenie wysłany do serwisu internetowego</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                pam.GetSalaire.send();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 3: wartość logiczna <i>affichageSalaire </i>służy do wskazania, czy należy wyświetlić kontener <i>complements</i>, który zawiera elementy wynagrodzenia. Metoda <i>getSalaireCompleted </i>jest wykonywana w przypadku dwóch zdarzeń:
+    <ul>
+      <li>zmiana pracownika w liście rozwijanej pracowników w celu wyświetlenia jego danych bez wynagrodzenia. W takim przypadku należy ustawić affichageSalaire=false.
+      </li>
+      <li>przy obliczaniu wynagrodzenia
+      </li>
+    </ul>
+  </li>
+  <li>wiersz 6: tekst z pola wprowadzania danych <i>txtHeuresTravaillees </i>jest przekształcany na liczbę rzeczywistą.
+  </li>
+  <li>wiersz 7: wartość licznika <i>joursTravailles </i>jest przekształcana na liczbę całkowitą.
+  </li>
+  <li>wiersz 9: wywołanie metody zdalnej <i>GetSalaire</i>. Przypominamy, że metoda ta oczekuje trzech parametrów, w tym parametrów <i>heuresTravaillees </i>i <i>joursDeTravail </i>zainicjowanych w wierszach 6 i 7. Przypominamy również, że jeśli asynchroniczne wywołanie metody <i>GetSalaire</i>:
+    <ul>
+      <li>zakończy się powodzeniem, zostanie wywołana metoda <i>getSalaireCompleted</i>
+      </li>
+      <li>zakończy się niepowodzeniem, wywołana zostanie metoda <i>getSalaireFault</i>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<p><strong>Pytanie 3</strong>: należy uzupełnić obecną metodę <em>getSalaireCompleted</em> tak, aby wyświetlała wynagrodzenie pracownika po kliknięciu przycisku <em>btnSalaire</em>.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>Obecnie elementy wynagrodzenia są wyświetlane bez znaku euro. Można go dodać w kodzie lub użyć formatora. Takie rozwiązanie jest obecnie proponowane. Formator będzie wyglądał następująco:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">&lt;mx:CurrencyFormatter</span><span style="color:#000000"> id=&quot;</span><span style="color:#990000">eurosFormatter</span><span style="color:#000000">&quot; precision=&quot;</span><span style="color:#990000">2</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        currencySymbol=&quot;</span><span style="color:#990000">€</span><span style="color:#000000">&quot; useNegativeSign=&quot;</span><span style="color:#990000">true</span><span style="color:#000000">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">alignSymbol=&quot;</span><span style="color:#990000">right</span><span style="color:#000000">&quot;</span><span style="color:#0000ff">/&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 1: <b>id </b>to identyfikator formatera, <b>precision </b>to liczba miejsc po przecinku, które mają zostać zachowane.
+  </li>
+  <li>wiersz 2: <b>currencySymbol </b>to symbol waluty, który ma być używany. <b>useNegativeSign </b>określa, czy w przypadku wartości ujemnych należy używać znaku „-”.
+  </li>
+  <li>wiersz 3: <b>alignSymbol </b>określa, gdzie należy umieścić znak waluty względem liczby.
+  </li>
+</ul>
+
+<p>Ten formatator stosuje się w kodzie skryptu w następujący sposób:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>                    lblSH.text=eurosFormatter.format(feuilleSalaire.Indemnites.BaseHeure);
+</code></pre></div>
+<ul>
+  <li><i>eurosFormatter </i>to identyfikator formatownika, którego należy użyć
+  </li>
+  <li><i>format </i>to metoda, którą należy wywołać w celu sformatowania liczby. Zwraca ona ciąg znaków.
+  </li>
+  <li><i>feuilleSalaire.Indemnites.BaseHeure </i>to liczba, którą należy sformatować.
+  </li>
+  <li><i>lblSH </i>to nazwa komponentu typu Text.
+  </li>
+</ul>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<p><strong>Pytanie 4</strong>: zmodyfikuj metodę <em>getSalaireCompleted</em> tak, aby korzystała z formatowania walutowego.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Ten kurs-samouczek, autorstwa <strong>Serge'a Tahé</strong>, jest udostępniany publicznie na warunkach licencji
+        <em>Creative Commons Uznanie autorstwa – Zakaz wykorzystania komercyjnego –
+        Na tych samych warunkach 3.0 bez zmian</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

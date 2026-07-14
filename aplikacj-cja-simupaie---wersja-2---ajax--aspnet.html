@@ -1,0 +1,1144 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pl-pam-aspnet-juin-2010/aplikacj-cja-simupaie---wersja-2---ajax--aspnet.html">
+      
+      
+        <link rel="prev" href="aplikacja-simupaie---wersja-1---aspnet.html">
+      
+      
+        <link rel="next" href="wprowadzenie-do-orm-nhibernate.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>5. Aplikacj cja [SimuPaie] – wersja 2 – AJAX / ASP.NET - Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-aplikacj-cja-simupaie-wersja-2-ajax-aspnet" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" class="md-header__button md-logo" aria-label="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. Aplikacj cja [SimuPaie] – wersja 2 – AJAX / ASP.NET
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pl-pam-aspnet-juin-2010" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" class="md-nav__button md-logo" aria-label="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pl-pam-aspnet-juin-2010" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Witamy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="krotkie-wprowadzenie-do-aspnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Krótkie wprowadzenie do ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Studium przypadku
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-1---aspnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Aplikacja [SimuPaie] – wersja 1 – ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Aplikacj cja [SimuPaie] – wersja 2 – AJAX / ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="aplikacj-cja-simupaie---wersja-2---ajax--aspnet.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Aplikacj cja [SimuPaie] – wersja 2 – AJAX / ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-projekt-visual-web-developer-warstwy-web-ui-ajax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Projekt Visual Web Developer warstwy [web-ui-ajax]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-testy-rozwiazania-ajax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Testy rozwiązania Ajax
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-orm-nhibernate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Wprowadzenie do ORM NHibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-3---architektura-trojwarstwowa-z-nhibernate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aplikacja [SimuPaie] – wersja 3 – architektura trójwarstwowa z NHibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-4---aspnet--wiele-widokow--jedna-strona.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Aplikacja [SimuPaie] – wersja 4 – ASP.NET / wiele widoków / jedna strona
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-5---aspnet--usluga-internetowa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Aplikacja [SimuPaie] – wersja 5 – ASP.NET / usługa internetowa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-6---klient-aspnet-serwisu-internetowego.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Aplikacja [SimuPaie] – wersja 6 – klient ASP.NET serwisu internetowego
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-7---aspnet--wiele-widokow--wiele-stron.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Aplikacja [SimuPaie] – wersja 7 – ASP.NET / wiele widoków / wiele stron
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-8---klient-aspnet-uslugi-internetowej.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Aplikacja [SimuPaie] – wersja 8 – klient ASP.NET usługi internetowej
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-9---integracja-spring--nhibernate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Aplikacja [SimuPaie] – wersja 9 – integracja Spring / NHibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-10---klient-flex-serwisu-internetowego-aspnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Aplikacja [SimuPaie] – wersja 10 – klient Flex serwisu internetowego ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="simupaie-ajax" name="simupaie-ajax" class="odt-bookmark-anchor"></span></p>
+<h1 id="5-aplikacj-cja-simupaie-wersja-2-ajax-aspnet">5. <span style="color: #365f91"><strong>Aplikacj</strong> <strong>cja [SimuPaie] – wersja 2 – AJAX / ASP.NET</strong></span></h1>
+<h2 id="51-introduction">5.1. <span style="color: #4f81bd">Introduction</span></h2>
+<p>Technologia AJAX (Asynchronous JavaScript and XML) łączy w sobie szereg technologii:</p>
+<ul>
+  <li><b>JavaScript</b>: strona HTML wyświetlana w przeglądarce może zawierać kod JavaScript. Kod ten jest wykonywany przez przeglądarkę, o ile użytkownik nie zablokował wykonywania kodu JavaScript w swojej przeglądarce. Technologia ta pojawiła się już w początkach internetu, a od 2005 roku cieszy się ponownym zainteresowaniem dzięki AJAX.
+  </li>
+  <li><b>DOM</b>: Model obiektowy dokumentu (Document Object Model). Kod JavaScript osadzony na stronie HTML ma dostęp do dokumentu w postaci drzewa obiektów, czyli DOM. Każdy element dokumentu (pole wprowadzania danych, tag &lt;div&gt; o określonej nazwie, tag &lt;select&gt; itp.) jest reprezentowany przez węzeł drzewa. Kod JavaScript może zmieniać wyświetlany dokument poprzez modyfikację drzewa DOM. Na przykład może on zmieniać tekst wyświetlany w polu wprowadzania danych za pośrednictwem węzła drzewa DOM reprezentującego to pole.
+  </li>
+</ul>
+
+<p>AJAX wykorzystuje JavaScript do wymiany danych między przeglądarką a serwerem w tle. W odpowiedzi na zdarzenie, takie jak kliknięcie przycisku, przeglądarka wykona kod JavaScript w celu wysłania żądania HTTP do serwera. Żądanie to będzie zawierało parametry wskazujące serwerowi, co ma wykonać. Serwer wykona żądaną czynność. W odpowiedzi serwer wyśle do przeglądarki strumień HTTP zawierający dane umożliwiające częściową aktualizację aktualnie wyświetlanej strony. Zostanie to zrealizowane za pośrednictwem elementu DOM w dokumencie oraz poprzez wykonanie kodu JavaScript osadzonego w dokumencie. Dane zwracane przez serwer mogą mieć różne formaty: XML, HTML, JSON, tekst nieformatowany itp. </p>
+<p>Zaletą tej technologii jest właśnie częściowa aktualizacja wyświetlanego dokumentu. Oznacza to:</p>
+<ul>
+  <li>mniej danych wymienianych między klientem a serwerem, a tym samym szybszą odpowiedź
+  </li>
+  <li>bardziej płynny interfejs graficzny, ponieważ działania użytkownika nie powodują całkowitego przeładowania strony.
+  </li>
+</ul>
+
+<p>W intranecie, gdzie komunikacja sieciowa przebiega szybko, AJAX pozwala tworzyć aplikacje internetowe, których działanie przypomina klasyczne interfejsy systemu Windows. Można bowiem obsługiwać zdarzenia, takie jak zmiana wyboru na liście, i natychmiastowo, częściowo odświeżyć stronę, aby odzwierciedlić tę zmianę. Fakt, że strona nie jest całkowicie odświeżana, daje użytkownikowi wrażenie płynności działania, jakie zna z aplikacji systemu Windows. W przypadku aplikacji internetowych, gdzie czasy odpowiedzi mogą być długie, technologia AJAX pozostaje użyteczna, ale wrażenie płynności zależy od wydajności sieci.</p>
+<p>Główną trudnością w AJAX jest język JavaScript. Stworzony już na początku istnienia sieci WWW,</p>
+<ul>
+  <li>okazuje się mało praktyczny do programowania obiektowego. Nie jest to na przykład język typowany. Nie deklaruje się w nim typu przetwarzanych danych. Pod tym względem przypomina języki takie jak Perl czy PHP.
+  </li>
+  <li>Nie ma standardu akceptowanego przez wszystkie przeglądarki. Każda z nich posiada własne, zastrzeżone rozszerzenia „JavaScript”, co powoduje, że kod JavaScript napisany dla IE może nie działać w przeglądarce Mozilla Firefox i odwrotnie.
+  </li>
+  <li>Trudno go debugować, ponieważ przeglądarki nie oferują wydajnych narzędzi do debugowania kodu JavaScript, który wykonują.
+  </li>
+</ul>
+
+<p>Wszystkie te niedociągnięcia języka JavaScript sprawiły, że przed pojawieniem się AJAX był on rzadko stosowany. Gdy zrozumiano korzyści płynące z uruchamiania kodu JavaScript w tle w celu wysyłania zapytań HTTP do serwera WWW i wykorzystywania jego odpowiedzi do  dzięki DOM, częściowej aktualizacji wyświetlanego dokumentu, zespoły programistów zabrały się do pracy i zaproponowały frameworki umożliwiające realizację AJAX bez konieczności pisania kodu JavaScript przez programistę. W tym celu napisano biblioteki JavaScript, które potrafią dostosować się do przeglądarki klienta. Wstawianie kodu JavaScript do strony HTML wysyłanej do przeglądarki odbywa się po stronie serwera, zgodnie z technikami różniącymi się w zależności od używanego frameworka AJAX.  Istnieją frameworki Ajax zarówno dla Javy, .NET, PHP, Ruby, ... AJAX jest zintegrowany z programem Visual Web Developer 2008.</p>
+<p><span id="projet-web-pam-v5" name="projet-web-pam-v5" class="odt-bookmark-anchor"></span></p>
+<h2 id="52-projekt-visual-web-developer-warstwy-web-ui-ajax">5.2. <span style="color: #4f81bd">Projekt Visual Web Developer warstwy [web-ui-ajax]</span></h2>
+<p>Nową wersję uzyskuje się poprzez skopiowanie poprzedniej wersji. Zmianie ulegnie jedynie strona [Default.aspx].</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003DB00000180FF6FEE71.png" width="494" height="192" style="display:inline-block; margin:4px;width:13.058cm;height:5.08cm;" class="odt-zoomable" data-zoom-src="images/10000000000003DB00000180FF6FEE71.png" /></td></tr></table>
+
+<ul>
+  <li>w [1]: za pomocą Eksploratora Windows duplikujemy folder projektu [pam-v1-adonet] i nadajemy mu nazwę [pam-v2-adonet-ajax]. Następnie w programie Visual Web Developer otwieramy projekt (Plik / Otwórz projekt) z tego nowego folderu [2]
+  </li>
+  <li>jako [3] i nadajemy mu nową nazwę
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004A70000011C66E8ED99.png" width="596" height="142" style="display:inline-block; margin:4px;width:15.757cm;height:3.757cm;" class="odt-zoomable" data-zoom-src="images/10000000000004A70000011C66E8ED99.png" /></td></tr></table>
+
+<ul>
+  <li>w właściwościach nowego projektu zmieniamy nazwę zestawu [4] oraz domyślną przestrzeń nazw na [5].
+  </li>
+</ul>
+
+<p>Po wykonaniu tych czynności w plikach [Default.aspx, Default.aspx.cs, Default.aspx.designer.cs, Global.asax, Global.asax.cs] zastępujemy przestrzeń nazw [pam_v1] przestrzenią nazw [pam_v2], aby zachować spójność z domyślną przestrzenią nazw. Na przykład [Default.aspx] [6] zmienia się na:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;%<span style="color:#0000ff">@</span> <span style="color:#a31515">Page</span> <span style="color:#ff0000">Language</span><span style="color:#0000ff">=&quot;C#&quot;</span> <span style="color:#ff0000">AutoEventWireup</span><span style="color:#0000ff">=&quot;true&quot;</span> <span style="color:#ff0000">CodeBehind</span><span style="color:#0000ff">=&quot;Default.aspx.cs&quot;</span> <span style="color:#ff0000">Inherits</span><span style="color:#0000ff">=&quot;</span><span style="font-weight:bold;color:#00ae00">pam_v</span><span style="font-weight:bold;color:#00ae00">2</span><span style="color:#0000ff">._Default&quot;</span> %&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+</code></pre></div>
+
+<p>Strona [Default.aspx]<span id="pam-v5-default-aspx" name="pam-v5-default-aspx" class="odt-bookmark-anchor"></span> zostanie zmodyfikowana w następujący sposób:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000062E000002C27E32800F.png" width="680" height="304" style="display:inline-block; margin:4px;width:17.997cm;height:8.031cm;" class="odt-zoomable" data-zoom-src="images/100000000000062E000002C27E32800F.png" /></td></tr></table>
+
+<ul>
+  <li>dodanie komponentów Ajax do formularza [Default.aspx] (patrz [2] powyżej).
+    <ul>
+      <li>2A: komponent &lt;<i>asp:ScriptManager</i>&gt; jest niezbędny dla każdego projektu AJAX
+      </li>
+      <li>2B: komponent &lt;<i>asp:UpdatePanel</i>&gt; służy do wyznaczenia obszaru, który ma zostać odświeżony w wyniku akcji użytkownika POST. Komponent ten pozwala uniknąć całkowitego przeładowania strony.
+      </li>
+      <li>2C: komponent &lt;<i>asp:UpdateProgress</i>&gt; służy do wyświetlania tekstu lub obrazu na czas trwania aktualizacji, aby poinformować o tym użytkownika, jak pokazano poniżej:
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002C60000008F51B3125E.png" width="495" height="100" style="display:inline-block; margin:4px;width:13.109cm;height:2.649cm;" class="odt-zoomable" data-zoom-src="images/10000000000002C60000008F51B3125E.png" /></td></tr></table>
+
+<ul>
+  <li>(ciąg dalszy)
+    <ul>
+      <li>2D: typ <i>Label </i>o nazwie <i>LabelHeureLoad</i>, który wyświetli godzinę wykonania procedury obsługi zdarzenia <i>Load </i>na stronie.
+      </li>
+      <li>2E: typ <i>Label </i>o nazwie <i>LabelHeureSalaire</i>, który wyświetli godzinę uruchomienia obsługi zdarzenia <i>Click </i>dla przycisku [Salaire]. Chcemy pokazać, że Ajax nie odświeża całej strony po kliknięciu przycisku [Salaire]. Pokazuje to poprzedni zrzut ekranu, na którym widać dwie różne godziny w obu elementach <i>Labels</i>.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Wcześniejsze dostosowanie formularza do technologii Ajax można przeprowadzić bezpośrednio w kodzie źródłowym [Default.aspx] poprzez dodanie tagów rozszerzeń Ajax:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-html">
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span><span style="color:#a31515">body</span> <span style="color:#ff0000">style</span><span style="color:#0000ff">=&quot;text-align: left&quot;</span> <span style="color:#ff0000">bgcolor</span><span style="color:#0000ff">=&quot;#ffccff&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">&lt;</span><span style="color:#a31515">h3</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    Feuille de salaire</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;LabelHeureLoad&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;</span> <span style="color:#ff0000">BackColor</span><span style="color:#0000ff">=&quot;#C0C000&quot;&gt;&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span><span style="color:#0000ff">&gt;&lt;/</span><span style="color:#a31515">h3</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">&lt;</span><span style="color:#a31515">hr</span> <span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">&lt;</span><span style="color:#a31515">form</span> <span style="color:#ff0000">id</span><span style="color:#0000ff">=&quot;form1&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">ScriptManager</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;ScriptManager1&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;</span> <span style="color:#ff0000">EnablePartialRendering</span><span style="color:#0000ff">=&quot;true&quot;</span> <span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">UpdatePanel</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;UpdatePanelPam&quot;</span> <span style="color:#ff0000">UpdateMode</span><span style="color:#0000ff">=&quot;Conditional&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">&lt;</span><span style="color:#a31515">ContentTemplate</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">&lt;</span><span style="color:#a31515">div</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#0000ff">&lt;</span><span style="color:#a31515">table</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">&lt;</span><span style="color:#a31515">tr</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">&lt;</span><span style="color:#a31515">tr</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">DropDownList</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;ComboBoxEmployes&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">DropDownList</span><span style="color:#0000ff">&gt;&lt;/</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">TextBox</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;TextBoxHeures&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;</span> <span style="color:#ff0000">EnableViewState</span><span style="color:#0000ff">=&quot;False&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">TextBox</span><span style="color:#0000ff">&gt;&lt;/</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">TextBox</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;TextBoxJours&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;</span> <span style="color:#ff0000">EnableViewState</span><span style="color:#0000ff">=&quot;False&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">TextBox</span><span style="color:#0000ff">&gt;&lt;/</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Button</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;ButtonSalaire&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;</span> <span style="color:#ff0000">Text</span><span style="color:#0000ff">=&quot;Salaire&quot;</span> <span style="color:#ff0000">CausesValidation</span><span style="color:#0000ff">=&quot;False&quot;</span> <span style="color:#0000ff">/&gt;&lt;/</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span>   <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">UpdateProgress</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;UpdateProgress1&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                  <span style="color:#0000ff">&lt;</span><span style="color:#a31515">ProgressTemplate</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#0000ff">&lt;</span><span style="color:#a31515">img</span> <span style="color:#ff0000">src</span><span style="color:#0000ff">=&quot;images/indicator.gif&quot;</span> <span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;Label5&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;</span> <span style="color:#ff0000">BackColor</span><span style="color:#0000ff">=&quot;#FF8000&quot;</span> <span style="color:#ff0000">EnableViewState</span><span style="color:#0000ff">=&quot;False&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                      <span style="color:#ff0000">Text</span><span style="color:#0000ff">=&quot;Calcul en cours. Patientez ....&quot;&gt;&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                  <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">ProgressTemplate</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">UpdateProgress</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;LabelHeureSalaire&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;</span> <span style="color:#ff0000">BackColor</span><span style="color:#0000ff">=&quot;#C0C000&quot;&gt;&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span><span style="color:#0000ff">&gt;&lt;/</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">tr</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">&lt;</span><span style="color:#a31515">tr</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">tr</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">table</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">div</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">&lt;</span><span style="color:#a31515">br</span> <span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">....</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#0000ff">&lt;</span><span style="color:#a31515">table</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">&lt;</span><span style="color:#a31515">tr</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                Salaire net à payer :</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;</span><span style="color:#a31515">td</span> <span style="color:#ff0000">align</span><span style="color:#0000ff">=&quot;center&quot;</span> <span style="color:#ff0000">bgcolor</span><span style="color:#0000ff">=&quot;#C0C000&quot;</span> <span style="color:#ff0000">height</span><span style="color:#0000ff">=&quot;20px&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;LabelSN&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;</span> <span style="color:#ff0000">EnableViewState</span><span style="color:#0000ff">=&quot;False&quot;&gt;&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span><span style="color:#0000ff">&gt;&lt;/</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">tr</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">table</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#ff0000">&amp;nbsp;</span><span style="color:#0000ff">&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Panel</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">ContentTemplate</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">UpdatePanel</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">form</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span><span style="color:#a31515">body</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span><span style="color:#a31515">html</span><span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 8: każdy formularz z obsługą Ajaxu musi zawierać tag &lt;asp:ScriptManager&gt;. To właśnie ten tag umożliwia korzystanie z nowych komponentów Ajax:
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003A40000017A66AF052B.png" width="466" height="189" style="display:inline-block; margin:4px;width:12.33cm;height:5.001cm;" class="odt-zoomable" data-zoom-src="images/10000000000003A40000017A66AF052B.png" /></td></tr></table>
+
+<ul>
+  <li>tag &lt;<i>asp:ScriptManager</i>&gt; można uzyskać, klikając dwukrotnie powyższy komponent [ScriptManager]. Należy upewnić się, że ten tag znajduje się w tagu &lt;form&gt; w kodzie źródłowym. Atrybut [EnablePartialRendering= &quot;true &quot;] w wierszu 8 jest domyślnie nieobecny. Ponieważ jego wartością domyślną jest „true”, nie jest on niezbędny.
+  </li>
+</ul>
+
+<ul>
+  <li>wiersz 9: tag &lt;<i>asp:UpdatePanel</i>&gt; pozwala wyznaczyć obszary strony, które mają zostać zaktualizowane podczas częściowej aktualizacji strony. Atrybut [UpdateMode=&quot;Conditional&quot;] wskazuje, że obszar ten powinien zostać zaktualizowany wyłącznie w przypadku wystąpienia zdarzenia AJAX w komponencie należącym do tego obszaru. Inną wartością jest [UpdateMode=&quot;Always&quot;] i jest to wartość domyślna. Dzięki temu atrybutowi obszar <i>UpdatePanel </i>jest aktualizowany systematycznie, nawet jeśli zdarzenie Ajax, które miało miejsce, pochodzi z komponentu innego obszaru <i>UpdatePanel</i>. Zazwyczaj takie zachowanie nie jest pożądane.
+  </li>
+</ul>
+
+<p>Tag &lt;<em>asp:UpdatePanel</em>&gt; dopuszcza dwa tagi potomne: &lt;<em>ContentTemplate</em>&gt; i &lt;<em>Triggers</em>&gt;.</p>
+<ul>
+  <li>Tagi &lt;<i>asp:ContentTemplate</i>&gt; w wierszach 10 i 53 wyznaczają obszar strony, który ma zostać częściowo zaktualizowany.
+  </li>
+  <li>wiersze 27–33: komponent Ajax &lt;<i>asp:UpdateProgress</i>&gt;, umożliwiający wyświetlanie tekstu przez cały czas trwania aktualizacji strony. Na przykład kliknięcie przycisku [Salaire] spowoduje uruchomienie POST w tle. Przeglądarka nie wyświetla wówczas ikony klepsydry, co może skłonić użytkownika do dalszego korzystania z formularza. Tag &lt;<i>asp:UpdateProgress</i>&gt; pozwala wyświetlić tekst informujący, że trwa aktualizacja strony. Można również wyświetlić obraz. W tym przypadku wyświetlany jest animowany obraz (wiersz 29) oraz tekst (wiersze 30–31):
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000011B000000541220C052.png" width="198" height="59" style="display:inline-block; margin:4px;width:5.241cm;height:1.559cm;" class="odt-zoomable" data-zoom-src="images/100000000000011B000000541220C052.png" /></td></tr></table>
+
+<ul>
+  <li>wiersze 28–32: tag &lt;<i>ProgressTemplate</i>&gt; wyznacza zawartość, która będzie wyświetlana przez cały czas trwania aktualizacji strefy <i>UpdatePanel, </i>w której znajduje się tag <i>UpdateProgress</i>.
+  </li>
+  <li>wiersze 29–31: animowany obraz i tekst, które będą wyświetlane podczas aktualizacji obszaru <i>UpdatePanel</i>.
+  </li>
+  <li>wiersz 5: etykieta <i>LabelHeureLoad </i>jest umieszczona poza strefą obsługiwanej przez AJAX
+  </li>
+  <li>wiersz 34: etykieta <i>LabelHeureSalaire </i>jest umieszczana w obszarze obsługiwanym przez AJAX
+  </li>
+</ul>
+
+<p>Kod strony [Default.aspx.cs]<span id="pam-v5-default-aspx-cs-ajax" name="pam-v5-default-aspx-cs-ajax" class="odt-bookmark-anchor"></span> zmienia się natomiast w następujący sposób:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">protected</span> <span style="color:#0000ff">void</span> Page_Load(<span style="color:#0000ff">object</span> sender, System.<span style="color:#2b91af">EventArgs</span> e)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // czas każdego załadowania strony</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        LabelHeureLoad.Text = <span style="color:#2b91af">DateTime</span>.Now.ToString(<span style="color:#a31515">&quot;hh:mm:ss&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // przetwarzanie pierwszego żądania</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> (!IsPostBack)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">....</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 4: aktualizacja czasu załadowania strony
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content">   <span style="color:#0000ff">protected</span> <span style="color:#0000ff">void</span> ButtonSalaire_Click(<span style="color:#0000ff">object</span> sender, System.<span style="color:#2b91af">EventArgs</span> e)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // czas obliczenia wynagrodzenia</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        LabelHeureSalaire.Text = <span style="color:#2b91af">DateTime</span>.Now.ToString(<span style="color:#a31515">&quot;hh:mm:ss&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // sprawdzanie danych</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">....</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>wiersz 4: aktualizacja godziny obliczenia wynagrodzenia
+  </li>
+</ul>
+
+<p>Aby ukończyć stronę [Default.aspx], musimy dołączyć animowany obraz, do którego odwołuje się wiersz 4 poniższego kodu źródłowego strony:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">&lt;</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">UpdateProgress</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;UpdateProgress1&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;</span><span style="color:#a31515">ProgressTemplate</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                  <span style="color:#0000ff">&lt;</span><span style="color:#a31515">img</span> <span style="color:#ff0000">src</span><span style="color:#0000ff">=&quot;images/indicator.gif&quot;</span> <span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                  <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;Label5&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;</span> <span style="color:#ff0000">BackColor</span><span style="color:#0000ff">=&quot;#FF8000&quot;</span> <span style="color:#ff0000">EnableViewState</span><span style="color:#0000ff">=&quot;False&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#ff0000">Text</span><span style="color:#0000ff">=&quot;Calcul en cours. Patientez ....&quot;&gt;&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">ProgressTemplate</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">UpdateProgress</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">              <span style="color:#0000ff">&lt;</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span> <span style="color:#ff0000">ID</span><span style="color:#0000ff">=&quot;LabelHeureSalaire&quot;</span> <span style="color:#ff0000">runat</span><span style="color:#0000ff">=&quot;server&quot;</span> <span style="color:#ff0000">BackColor</span><span style="color:#0000ff">=&quot;#C0C000&quot;&gt;&lt;/</span><span style="color:#a31515">asp</span><span style="color:#0000ff">:</span><span style="color:#a31515">Label</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span><span style="color:#a31515">td</span><span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<p>Za pomocą Eksploratora Windows dodajemy plik [images/indicator.gif] do folderu projektu [1]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005E20000021017EA3AF9.png" width="680" height="238" style="display:inline-block; margin:4px;width:17.997cm;height:6.309cm;" class="odt-zoomable" data-zoom-src="images/10000000000005E20000021017EA3AF9.png" /></td></tr></table>
+
+<ul>
+  <li>w [2] wyświetlamy wszystkie pliki projektu
+  </li>
+  <li>w [3], folder [images]
+  </li>
+  <li>w [4], dodajemy folder [images] do projektu
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005A0000001E284547315.png" width="680" height="228" style="display:inline-block; margin:4px;width:17.997cm;height:6.024cm;" class="odt-zoomable" data-zoom-src="images/10000000000005A0000001E284547315.png" /></td></tr></table>
+
+<ul>
+  <li>do [5], folder [images] został dołączony do projektu
+  </li>
+  <li>w [6] ukryto pliki, które nie są częścią projektu
+  </li>
+  <li>w [7], nowy projekt
+  </li>
+</ul>
+
+<h2 id="53-testy-rozwiazania-ajax">5.3. <span style="color: #4f81bd">Testy rozwiązania Ajax</span></h2>
+<p>Po uruchomieniu projektu (CTRL-F5) wyświetla się następująca strona:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000036200000127656A4240.png" width="433" height="148" style="display:inline-block; margin:4px;width:11.456cm;height:3.903cm;" class="odt-zoomable" data-zoom-src="images/100000000000036200000127656A4240.png" /></td></tr></table>
+
+<ul>
+  <li>w [1] – czas ładowania strony
+  </li>
+</ul>
+
+<p>Przeprowadź testy i sprawdź, czy przycisk [Salaire] nie powoduje całkowitego przeładowania strony. Można to zaobserwować na podstawie czasu wyświetlanego dla przetworzenia kliknięcia przycisku [Salaire] [2], który nie jest taki sam jak czas pierwotnego załadowania strony [3]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003B90000015D099E24DF.png" width="477" height="175" style="display:inline-block; margin:4px;width:12.608cm;height:4.618cm;" class="odt-zoomable" data-zoom-src="images/10000000000003B90000015D099E24DF.png" /></td></tr></table>
+
+<p>Powtórz testy, zmieniając właściwość <em>EnablePartialRendering</em> komponentu <em>ScriptManager1</em> na <em>False</em>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000010A000000C1B587AE3C.png" width="186" height="135" style="display:inline-block; margin:4px;width:4.93cm;height:3.57cm;" class="odt-zoomable" data-zoom-src="images/100000000000010A000000C1B587AE3C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Zauważ, że wówczas strona zachowuje się tak, jakby nie korzystała z AJAX. Po kliknięciu przycisku [Salaire] następuje całkowite odświeżenie strony. Powtórz testy w innej przeglądarce. Test w wielu przeglądarkach ma na celu wykazanie, że kod JavaScript generowany przez komponenty serwerowe ASP / AJAX jest poprawnie interpretowany przez różne przeglądarki.</p>
+<p>Na koniec zwróćmy uwagę na rolę tagu &lt;<em>asp:UpdateProgress</em>&gt;. W kodzie procedury [ButtonSalaire_Click] należącej do [Default.aspx.cs] dodajmy instrukcję, która zatrzymuje procedurę na 3 sekundy:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System.Threading;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">protected</span> <span style="color:#0000ff">void</span> ButtonSalaire_Click(<span style="color:#0000ff">object</span> sender, System.<span style="color:#2b91af">EventArgs</span> e)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // czas obliczenia wynagrodzenia</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        LabelHeureSalaire.Text = <span style="color:#2b91af">DateTime</span>.Now.ToString(<span style="color:#a31515">&quot;hh:mm:ss&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // oczekiwanie </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#2b91af">Thread</span>.Sleep(3000);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // sprawdzanie danych</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">....</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>Wiersz 8 powoduje, że wątek wykonujący procedurę [ButtonSalaire_Click] czeka 5 sekund. Po wykonaniu tej czynności przeprowadźmy ponownie testy (po przywróceniu atrybutu <em>EnablePartialRendering</em> komponentu <em>ScriptManager1</em> do wartości True). Tym razem podczas obliczania wynagrodzenia widoczny jest tekst z procedury [UpdateProgress] oraz animowany obraz:</p>
+<p><img src="images/10000000000001200000004D5C161D0D.png" width="201" height="54" style="width:5.33cm;height:1.431cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001200000004D5C161D0D.png" /></p>
+<h2 id="54-conclusion">5.4. <span style="color: #4f81bd">Conclusion</span></h2>
+<p>Poprzednia analiza wykazała, że możliwe jest wdrożenie technologii AJAX w istniejących aplikacjach ASP.NET. Rozszerzenia AJAX do ASP.NET wykraczają poza to, co właśnie omówiono. Zachęcamy czytelnika do odwiedzenia strony [http://ajax.asp.net].</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Ten kurs-samouczek, autorstwa <strong>Serge'a Tahé</strong>, jest udostępniany publicznie na warunkach licencji
+        <em>Creative Commons Uznanie autorstwa – Zakaz wykorzystania komercyjnego –
+        Na tych samych warunkach 3.0 bez zmian</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

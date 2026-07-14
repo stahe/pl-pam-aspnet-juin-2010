@@ -1,0 +1,1171 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pl-pam-aspnet-juin-2010/aplikacja-simupaie---wersja-6---klient-aspnet-serwisu-internetowego.html">
+      
+      
+        <link rel="prev" href="aplikacja-simupaie---wersja-5---aspnet--usluga-internetowa.html">
+      
+      
+        <link rel="next" href="aplikacja-simupaie---wersja-7---aspnet--wiele-widokow--wiele-stron.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>10. Aplikacja [SimuPaie] – wersja 6 – klient ASP.NET serwisu internetowego - Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#10-aplikacja-simupaie-wersja-6-klient-aspnet-serwisu-internetowego" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" class="md-header__button md-logo" aria-label="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              10. Aplikacja [SimuPaie] – wersja 6 – klient ASP.NET serwisu internetowego
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pl-pam-aspnet-juin-2010" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" class="md-nav__button md-logo" aria-label="Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Tworzenie aplikacji trójwarstwowej przy użyciu ASP.NET 2.0, C#, Spring.Net i NHibernate
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pl-pam-aspnet-juin-2010" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Witamy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="krotkie-wprowadzenie-do-aspnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Krótkie wprowadzenie do ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="studium-przypadku.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Studium przypadku
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-1---aspnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Aplikacja [SimuPaie] – wersja 1 – ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacj-cja-simupaie---wersja-2---ajax--aspnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Aplikacj cja [SimuPaie] – wersja 2 – AJAX / ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-orm-nhibernate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Wprowadzenie do ORM NHibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-3---architektura-trojwarstwowa-z-nhibernate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aplikacja [SimuPaie] – wersja 3 – architektura trójwarstwowa z NHibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-4---aspnet--wiele-widokow--jedna-strona.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Aplikacja [SimuPaie] – wersja 4 – ASP.NET / wiele widoków / jedna strona
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-5---aspnet--usluga-internetowa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Aplikacja [SimuPaie] – wersja 5 – ASP.NET / usługa internetowa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Aplikacja [SimuPaie] – wersja 6 – klient ASP.NET serwisu internetowego
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="aplikacja-simupaie---wersja-6---klient-aspnet-serwisu-internetowego.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Aplikacja [SimuPaie] – wersja 6 – klient ASP.NET serwisu internetowego
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#101-architektura-aplikacji" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1. Architektura aplikacji
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#102-projekt-visual-web-developer-dla-klienta-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2. Projekt Visual Web Developer dla klienta [web]
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-7---aspnet--wiele-widokow--wiele-stron.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Aplikacja [SimuPaie] – wersja 7 – ASP.NET / wiele widoków / wiele stron
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-8---klient-aspnet-uslugi-internetowej.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Aplikacja [SimuPaie] – wersja 8 – klient ASP.NET usługi internetowej
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-9---integracja-spring--nhibernate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Aplikacja [SimuPaie] – wersja 9 – integracja Spring / NHibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aplikacja-simupaie---wersja-10---klient-flex-serwisu-internetowego-aspnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Aplikacja [SimuPaie] – wersja 10 – klient Flex serwisu internetowego ASP.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="10-aplikacja-simupaie-wersja-6-klient-aspnet-serwisu-internetowego">10. <span style="color: #365f91">Aplikacja [SimuPaie] – wersja 6 – klient ASP.NET serwisu internetowego</span></h1>
+<h2 id="101-architektura-aplikacji">10.1. <span style="color: #4f81bd">Architektura aplikacji</span></h2>
+<p>Rozwijamy architekturę klient-serwer testu NUnit w następujący sposób:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000663000001553C5F7741.png" width="680" height="142" style="display:inline-block; margin:4px;width:17.997cm;height:3.754cm;" class="odt-zoomable" data-zoom-src="images/1000000000000663000001553C5F7741.png" /></td></tr></table>
+
+<p>W [1] test NUnit zostaje zastąpiony przez aplikację internetową w wersji 8. Należy pamiętać, że architektura ta obejmuje dwa serwery internetowe, które nie zostały przedstawione na rysunku:</p>
+<ul>
+  <li>serwer internetowy, na którym uruchomiona jest usługa internetowa [S]. Będzie ona działać w pierwszej instancji programu Visual Web Developer.
+  </li>
+  <li>serwer internetowy, na którym uruchomiony jest klient internetowy [1].  Będzie on działał w drugiej instancji programu Visual Web Developer.
+  </li>
+</ul>
+
+<h2 id="102-projekt-visual-web-developer-dla-klienta-web">10.2. <span style="color: #4f81bd">Projekt Visual Web Developer dla klienta [web]</span></h2>
+<p>Tworzymy nowy projekt internetowy o nazwie ASP.NET:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000051E000002A6E3243EF5.png" width="655" height="339" style="display:inline-block; margin:4px;width:17.33cm;height:8.969cm;" class="odt-zoomable" data-zoom-src="images/100000000000051E000002A6E3243EF5.png" /></td></tr></table>
+
+<ul>
+  <li>w [1] wybieramy projekt internetowy w języku C#
+  </li>
+  <li>w [2] wybieramy „Aplikacja internetowa ASP.NET”
+  </li>
+  <li>w [3] nadajemy nazwę projektowi internetowemu
+  </li>
+  <li>W pliku [4] podajemy lokalizację tego projektu
+  </li>
+  <li>w pliku [5] znajduje się utworzony projekt
+  </li>
+</ul>
+
+<p>Modyfikujemy niektóre właściwości projektu:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000424000000ED6350D41A.png" width="530" height="119" style="display:inline-block; margin:4px;width:14.023cm;height:3.136cm;" class="odt-zoomable" data-zoom-src="images/1000000000000424000000ED6350D41A.png" /></td></tr></table>
+
+<ul>
+  <li>w pliku [1] – nazwa zestawu, który zostanie wygenerowany
+  </li>
+  <li>w [2] – domyślna przestrzeń nazw klas i interfejsów, które zostaną utworzone
+  </li>
+</ul>
+
+<p>Aby skompilować projekt [pam-v6-client-webservice], można pobrać pliki [Global.asax] i [Default.aspx] z projektu internetowego [pam-v4-3tier-nhibernate-multivues-monopage] i skopiować je do projektu [pam-v6-client-webservice]. Najpierw wykonujemy to za pomocą Eksploratora Windows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005BB00000276158EF771.png" width="680" height="292" style="display:inline-block; margin:4px;width:17.997cm;height:7.728cm;" class="odt-zoomable" data-zoom-src="images/10000000000005BB00000276158EF771.png" /></td></tr></table>
+
+<ul>
+  <li>do [1], folder projektu [pam-v4-3tier-nhibernate-multivues-monopage]
+  </li>
+  <li>do [2], a folder projektu [pam-v6-client-webservice] po skopiowaniu 
+    <ul>
+      <li>folderów [images, pam, ressources]
+      </li>
+      <li>plików [Global.asax, Global.asax.cs]
+      </li>
+      <li>plików [Default.aspx, Default.aspx.cs, Default.aspx.designer.cs]
+      </li>
+    </ul>
+  </li>
+  <li>do [3], w programie Visual Studio Express wyświetla się wszystkie pliki projektu, aby pokazać nowo dodane pliki
+  </li>
+  <li>w pliku [4] należy dołączyć do projektu dodane foldery i pliki
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000049A0000022A058C3975.png" width="589" height="277" style="display:inline-block; margin:4px;width:15.584cm;height:7.329cm;" class="odt-zoomable" data-zoom-src="images/100000000000049A0000022A058C3975.png" /></td></tr></table>
+
+<ul>
+  <li>w [5] nowy projekt [pam-v6-client-webservice]
+  </li>
+</ul>
+
+<p>Na tym etapie można po raz pierwszy wygenerować projekt [6]. Pojawiają się następujące błędy:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span>
+<span class="normal"><a href="#__codelineno-0-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="n">Erreur</span><span class="w">    </span><span class="mi">1</span><span class="w">    </span><span class="n">Le</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">ou</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">espace</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">noms</span><span class="w"> </span><span class="err">&#39;</span><span class="n">Dao</span><span class="err">&#39;</span><span class="w"> </span><span class="n">n</span><span class="err">&#39;</span><span class="n">existe</span><span class="w"> </span><span class="n">pas</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">l</span><span class="err">&#39;</span><span class="n">espace</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">noms</span><span class="w"> </span><span class="err">&#39;</span><span class="n">Pam</span><span class="err">&#39;</span><span class="w"> </span><span class="p">(</span><span class="n">une</span><span class="w"> </span><span class="n">référence</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">assembly</span><span class="w"> </span><span class="n">est</span><span class="o">-</span><span class="n">elle</span><span class="w"> </span><span class="n">manquante</span><span class="w"> </span><span class="o">?</span><span class="p">)</span><span class="w">    </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">temp</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">aspnet</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span><span class="err">\</span><span class="n">Global</span><span class="p">.</span><span class="n">asax</span><span class="p">.</span><span class="n">cs</span><span class="w">    </span><span class="mi">3</span><span class="w">    </span><span class="mi">11</span><span class="w">    </span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="n">Erreur</span><span class="w">    </span><span class="mi">2</span><span class="w">    </span><span class="n">Le</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">ou</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">espace</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">noms</span><span class="w"> </span><span class="err">&#39;</span><span class="n">Metier</span><span class="err">&#39;</span><span class="w"> </span><span class="n">n</span><span class="err">&#39;</span><span class="n">existe</span><span class="w"> </span><span class="n">pas</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">l</span><span class="err">&#39;</span><span class="n">espace</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">noms</span><span class="w"> </span><span class="err">&#39;</span><span class="n">Pam</span><span class="err">&#39;</span><span class="w"> </span><span class="p">(</span><span class="n">une</span><span class="w"> </span><span class="n">référence</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">assembly</span><span class="w"> </span><span class="n">est</span><span class="o">-</span><span class="n">elle</span><span class="w"> </span><span class="n">manquante</span><span class="w"> </span><span class="o">?</span><span class="p">)</span><span class="w">    </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">temp</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">aspnet</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span><span class="err">\</span><span class="n">Global</span><span class="p">.</span><span class="n">asax</span><span class="p">.</span><span class="n">cs</span><span class="w">    </span><span class="mi">4</span><span class="w">    </span><span class="mi">11</span><span class="w">    </span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="n">Erreur</span><span class="w">    </span><span class="mi">3</span><span class="w">    </span><span class="n">Le</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">ou</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">espace</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">noms</span><span class="w"> </span><span class="err">&#39;</span><span class="n">Dao</span><span class="err">&#39;</span><span class="w"> </span><span class="n">n</span><span class="err">&#39;</span><span class="n">existe</span><span class="w"> </span><span class="n">pas</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">l</span><span class="err">&#39;</span><span class="n">espace</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">noms</span><span class="w"> </span><span class="err">&#39;</span><span class="n">Pam</span><span class="err">&#39;</span><span class="w"> </span><span class="p">(</span><span class="n">une</span><span class="w"> </span><span class="n">référence</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">assembly</span><span class="w"> </span><span class="n">est</span><span class="o">-</span><span class="n">elle</span><span class="w"> </span><span class="n">manquante</span><span class="w"> </span><span class="o">?</span><span class="p">)</span><span class="w">    </span><span class="n">c</span><span class="p">:</span><span class="err">\</span><span class="n">temp</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">aspnet</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span><span class="err">\</span><span class="k">default</span><span class="p">.</span><span class="n">aspx</span><span class="p">.</span><span class="n">cs</span><span class="w">    </span><span class="mi">5</span><span class="w">    </span><span class="mi">11</span><span class="w">    </span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="n">Erreur</span><span class="w">    </span><span class="mi">4</span><span class="w">    </span><span class="n">Le</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">ou</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">espace</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">noms</span><span class="w"> </span><span class="err">&#39;</span><span class="n">Spring</span><span class="err">&#39;</span><span class="w"> </span><span class="n">est</span><span class="w"> </span><span class="n">introuvable</span><span class="w"> </span><span class="p">(</span><span class="n">une</span><span class="w"> </span><span class="n">directive</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="nn">ou</span><span class="w"> </span><span class="n">une</span><span class="w"> </span><span class="n">référence</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">assembly</span><span class="w"> </span><span class="n">est</span><span class="o">-</span><span class="n">elle</span><span class="w"> </span><span class="n">manquante</span><span class="w"> </span><span class="o">?</span><span class="p">)</span><span class="w">    </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">temp</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">aspnet</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span><span class="err">\</span><span class="n">Global</span><span class="p">.</span><span class="n">asax</span><span class="p">.</span><span class="n">cs</span><span class="w">    </span><span class="mi">6</span><span class="w">    </span><span class="mi">7</span><span class="w">    </span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="n">Erreur</span><span class="w">    </span><span class="mi">5</span><span class="w">    </span><span class="n">Le</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">ou</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">espace</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">noms</span><span class="w"> </span><span class="err">&#39;</span><span class="n">Metier</span><span class="err">&#39;</span><span class="w"> </span><span class="n">n</span><span class="err">&#39;</span><span class="n">existe</span><span class="w"> </span><span class="n">pas</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">l</span><span class="err">&#39;</span><span class="n">espace</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">noms</span><span class="w"> </span><span class="err">&#39;</span><span class="n">Pam</span><span class="err">&#39;</span><span class="w"> </span><span class="p">(</span><span class="n">une</span><span class="w"> </span><span class="n">référence</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">assembly</span><span class="w"> </span><span class="n">est</span><span class="o">-</span><span class="n">elle</span><span class="w"> </span><span class="n">manquante</span><span class="w"> </span><span class="o">?</span><span class="p">)</span><span class="w">    </span><span class="n">c</span><span class="p">:</span><span class="err">\</span><span class="n">temp</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">aspnet</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span><span class="err">\</span><span class="k">default</span><span class="p">.</span><span class="n">aspx</span><span class="p">.</span><span class="n">cs</span><span class="w">    </span><span class="mi">6</span><span class="w">    </span><span class="mi">11</span><span class="w">    </span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="n">Erreur</span><span class="w">    </span><span class="mi">6</span><span class="w">    </span><span class="n">Le</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">ou</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">espace</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">noms</span><span class="w"> </span><span class="err">&#39;</span><span class="n">Employe</span><span class="err">&#39;</span><span class="w"> </span><span class="n">est</span><span class="w"> </span><span class="n">introuvable</span><span class="w"> </span><span class="p">(</span><span class="n">une</span><span class="w"> </span><span class="n">directive</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="nn">ou</span><span class="w"> </span><span class="n">une</span><span class="w"> </span><span class="n">référence</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">assembly</span><span class="w"> </span><span class="n">est</span><span class="o">-</span><span class="n">elle</span><span class="w"> </span><span class="n">manquante</span><span class="w"> </span><span class="o">?</span><span class="p">)</span><span class="w">    </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">temp</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">aspnet</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span><span class="err">\</span><span class="n">Global</span><span class="p">.</span><span class="n">asax</span><span class="p">.</span><span class="n">cs</span><span class="w">    </span><span class="mi">13</span><span class="w">    </span><span class="mi">19</span><span class="w">    </span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="n">Erreur</span><span class="w">    </span><span class="mi">7</span><span class="w">    </span><span class="n">Le</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">ou</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">espace</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">noms</span><span class="w"> </span><span class="err">&#39;</span><span class="n">IPamMetier</span><span class="err">&#39;</span><span class="w"> </span><span class="n">est</span><span class="w"> </span><span class="n">introuvable</span><span class="w"> </span><span class="p">(</span><span class="n">une</span><span class="w"> </span><span class="n">directive</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="nn">ou</span><span class="w"> </span><span class="n">une</span><span class="w"> </span><span class="n">référence</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">assembly</span><span class="w"> </span><span class="n">est</span><span class="o">-</span><span class="n">elle</span><span class="w"> </span><span class="n">manquante</span><span class="w"> </span><span class="o">?</span><span class="p">)</span><span class="w">    </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">temp</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">aspnet</span><span class="err">\</span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span><span class="err">\</span><span class="n">Global</span><span class="p">.</span><span class="n">asax</span><span class="p">.</span><span class="n">cs</span><span class="w">    </span><span class="mi">14</span><span class="w">    </span><span class="mi">19</span><span class="w">    </span><span class="n">pam</span><span class="o">-</span><span class="n">v6</span><span class="o">-</span><span class="n">client</span><span class="o">-</span><span class="n">webservice</span>
+</code></pre></div></td></tr></table></div>
+<p>Aby zrozumieć te błędy i je skorygować, należy powrócić do architektury tworzonego projektu internetowego:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000066000000166396BCE53.png" width="680" height="149" style="display:inline-block; margin:4px;width:17.997cm;height:3.948cm;" class="odt-zoomable" data-zoom-src="images/100000000000066000000166396BCE53.png" /></td></tr></table>
+
+<p>Projekt [pam-v6-client-webservice] stanowi warstwę [web] [1] na powyższym schemacie. Widać, że warstwa ta komunikuje się z klientem serwisu internetowego o nazwie [C], którego wkrótce wygenerujemy.</p>
+<ul>
+  <li>Błędy 2, 5 i 7 wynikają z faktu, że kod warstwy [pam-v4] odwoływał się do warstwy DLL należącej do warstwy [metier], DLL, który obecnie znajduje się po stronie serwera, a nie po stronie klienta.
+  </li>
+  <li>Błędy 1 i 3 mają tę samą przyczynę, ale tym razem dotyczą warstwy DLL z warstwy [dao]
+  </li>
+  <li>błąd 4 wynika z faktu, że kod klasy [Global.asax] wykorzystuje Spring, a nasz projekt nie odwołuje się do klasy DLL z biblioteki Spring. Dodamy to odwołanie.
+  </li>
+  <li>Błąd 6 wynika z faktu, że klasa [Employe] jest zdefiniowana w warstwie [dao], która nie istnieje po stronie klienta.
+  </li>
+</ul>
+
+<p>Błędy przestrzeni nazw 1, 2, 4, 5, 6 i 7 zostaną rozwiązane poprzez wygenerowanie klienta C dla usługi internetowej. Błąd 3 rozwiązuje się poprzez dodanie do projektu odwołania do klasy DLL biblioteki Spring. Możemy postępować w następujący sposób:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000032D00000115048027FC.png" width="407" height="139" style="display:inline-block; margin:4px;width:10.756cm;height:3.665cm;" class="odt-zoomable" data-zoom-src="images/100000000000032D00000115048027FC.png" /></td></tr></table>
+
+<ul>
+  <li>w [1] dodajemy odwołanie do projektu [pam-v6-client-webservice]
+  </li>
+  <li>w pliku [4] dodano odwołanie do pliku DLL oraz [Spring.Core] z folderu [lib].
+  </li>
+</ul>
+
+<p>Po dodaniu tego odwołania w Springu podczas generowania projektu pojawia się o jeden błąd mniej. Wszystkie pozostałe błędy wynikają z linii kodu odwołujących się do obiektów z warstw [metier] i [dao], które znajdują się obecnie na serwerze. Zobaczymy, że te brakujące obiekty zostaną wygenerowane w kliencie [C] usługi internetowej.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000654000001A178033E28.png" width="680" height="175" style="display:inline-block; margin:4px;width:17.997cm;height:4.632cm;" class="odt-zoomable" data-zoom-src="images/1000000000000654000001A178033E28.png" /></td></tr></table>
+
+<p>Przed wygenerowaniem klienta serwisu internetowego o nazwie [C] zmodyfikujemy przestrzeń nazw poszczególnych klas. Obecnie znajdują się one w przestrzeni nazw [pam-v4]. Zmieniamy tę przestrzeń nazw na [pam-v6]. Dotyczy to następujących plików: <em>Default.aspx.cs, Default.aspx.designer.cs, Global.asax.cs</em>. Na przykład:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content">....</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> pam_v6</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">public</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">Global</span> : System.Web.<span style="color:#2b91af">HttpApplication</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    // --- dane statyczne aplikacji ---</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> Employe[] Employes;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> IPamMetier PamMetier = <span style="color:#0000ff">null</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">....</span></span>
+</code></pre></div>
+
+<p>W wierszu 2 przestrzeń nazw <em>pam_v4</em> została zastąpiona przestrzenią nazw <em>pam_v6</em>.</p>
+<p>Ponadto należy zmodyfikować znaczniki w plikach: <em>Default.aspx</em> i <em>Global.asax</em>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E900000096D5A2DEAB.png" width="163" height="105" style="display:inline-block; margin:4px;width:4.309cm;height:2.78cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E900000096D5A2DEAB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Znaczniki pliku [Default.aspx] otrzymują następującą postać:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;%<span style="color:#0000ff">@</span> <span style="color:#a31515">Page</span> <span style="color:#ff0000">Language</span><span style="color:#0000ff">=&quot;C#&quot;</span> <span style="color:#ff0000">AutoEventWireup</span><span style="color:#0000ff">=&quot;true&quot;</span> <span style="color:#ff0000">CodeFile</span><span style="color:#0000ff">=&quot;Default.aspx.cs&quot;</span> <span style="color:#ff0000">Inherits</span><span style="color:#0000ff">=&quot;pam_v6.PagePam&quot;</span> %&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;!</span><span style="color:#a31515">DOCTYPE</span> <span style="color:#ff0000">html</span> <span style="color:#ff0000">PUBLIC</span> <span style="color:#0000ff">&quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot;</span> <span style="color:#0000ff">&quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">.....</span></span>
+</code></pre></div>
+
+<p>W wierszu 1 atrybut <em>Inherits</em> określa nazwę klasy pliku [Default.aspx.cs]. Zmienia się przestrzeń nazw.</p>
+<p>Znaczniki pliku [Global.asax] zmieniają się na:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;%<span style="color:#0000ff">@</span> <span style="color:#a31515">Application</span> <span style="color:#ff0000">Codebehind</span><span style="color:#0000ff">=&quot;Global.asax.cs&quot;</span> <span style="color:#ff0000">Inherits</span><span style="color:#0000ff">=&quot;pam_v6.Global&quot;</span> <span style="color:#ff0000">Language</span><span style="color:#0000ff">=&quot;C#&quot;</span> %&gt;</span></span>
+</code></pre></div>
+
+<p>Powyżej zmieniono przestrzeń nazw atrybutu <em>Inherits</em>.</p>
+<p>Teraz generujemy klienta [C] usługi internetowej.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006480000017D5452C412.png" width="680" height="161" style="display:inline-block; margin:4px;width:17.997cm;height:4.263cm;" class="odt-zoomable" data-zoom-src="images/10000000000006480000017D5452C412.png" /></td></tr></table>
+
+<p>Aby wykonać poniższe czynności, usługa internetowa [S] [pam-v5-webservice] musi być uruchomiona w innej instancji programu Visual Web Developer.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000059A00000239907CCC6B.png" width="680" height="270" style="display:inline-block; margin:4px;width:17.997cm;height:7.14cm;" class="odt-zoomable" data-zoom-src="images/100000000000059A00000239907CCC6B.png" /></td></tr></table>
+
+<ul>
+  <li>W [1] dodajemy do projektu [pam-v6-client-webservice] odwołanie do usługi internetowej [pam-v5-webservice]
+  </li>
+  <li>w pliku [2], URI usługi internetowej [pam-v5-webservice]. Jest to URL pliku WSDL tej usługi internetowej. W opisie serwisu internetowego [pam-v5-webservice] wyjaśniono, jak uzyskać ten adres URL.
+  </li>
+  <li>W [3] prosi się asystenta o przetworzenie pliku WSDL wskazanego w [2]
+  </li>
+  <li>w pliku [4] przedstawiono wykrytą usługę internetową [Service1Soap], a w pliku [5] – udostępniane przez nią metody zdalne.
+  </li>
+  <li>w pliku [6] określa się przestrzeń nazw, w której zostaną wygenerowane klasy i interfejsy klienta [C]
+  </li>
+  <li>uruchamia się generowanie klienta [C]
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006ED000002DD39F13846.png" width="680" height="281" style="display:inline-block; margin:4px;width:17.997cm;height:7.44cm;" class="odt-zoomable" data-zoom-src="images/10000000000006ED000002DD39F13846.png" /></td></tr></table>
+
+<ul>
+  <li>w [1] znajduje się wygenerowany klient. Klikamy na niego dwukrotnie, aby uzyskać dostęp do jego zawartości.
+  </li>
+  <li>W [2], w eksploratorze obiektów, wyświetlane są klasy i interfejsy przestrzeni nazw <i>pam_v6.WsPam</i>. Jest to przestrzeń nazw wygenerowanego klienta.
+  </li>
+  <li>W pliku [3] znajduje się klasa implementująca klienta serwisu internetowego.
+  </li>
+  <li>W [4] znajdują się metody zaimplementowane przez klienta [Service1SoapClient]. Znajdują się tam dwie metody zdalnej usługi internetowej: [5] i [6].
+  </li>
+  <li>W pliku [2] znajdują się obrazy obiektów z następujących warstw:
+    <ul>
+      <li>[metier]: <i>FeuilleSalaire</i>, <i>ElementsSalaire</i>
+      </li>
+      <li>[dao]: <i>Employe</i>, <i>Cotisations</i>, <i>Indemnites</i>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>W dalszej części należy pamiętać, że te obrazy zdalnych obiektów znajdują się po stronie klienta oraz w przestrzeni nazw <em>pam_v6.WsPam</em>.</p>
+<p>Przyjrzyjmy się metodom i właściwościom udostępnianym przez jeden z nich:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003210000027D9F6F81BC.png" width="401" height="319" style="display:inline-block; margin:4px;width:10.597cm;height:8.428cm;" class="odt-zoomable" data-zoom-src="images/10000000000003210000027D9F6F81BC.png" /></td></tr></table>
+
+<ul>
+  <li>w [1] wybieramy lokalną klasę [Employe]
+  </li>
+  <li>w [2] znajdują się właściwości zdalnej encji [Employe], a także pola prywatne wykorzystywane na potrzeby samej encji lokalnej. 
+  </li>
+</ul>
+
+<p>Przyjrzyjmy się kodowi klasy [Global.asax.cs], w którym występują błędy:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001CE00000147FEB8AEAD.png" width="324" height="229" style="display:inline-block; margin:4px;width:8.56cm;height:6.061cm;" class="odt-zoomable" data-zoom-src="images/10000000000001CE00000147FEB8AEAD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>w wierszach 3 i 4 użyto przestrzeni nazw, które istnieją na serwerze, ale nie u klienta.
+  </li>
+  <li>w wierszu 13 użyto klasy [Employe], dla której nie zadeklarowano właściwej przestrzeni nazw
+  </li>
+  <li>w wierszu 14 użyto interfejsu <i>IPamMetier</i>, który jest nieznany po stronie klienta.
+  </li>
+</ul>
+
+<p>Podobne problemy napotkaliśmy już wcześniej w analizowanym kliencie C#.</p>
+<p>W architekturze:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000065A0000016D06F4B26E.png" width="680" height="153" style="display:inline-block; margin:4px;width:17.997cm;height:4.039cm;" class="odt-zoomable" data-zoom-src="images/100000000000065A0000016D06F4B26E.png" /></td></tr></table>
+
+<ul>
+  <li>lokalna warstwa [metier] jest zaimplementowana przez klienta [C] typu <i>pam_v6.WsPam.Service1SoapClient, </i>który nie implementuje interfejsu <i>IPamMetier</i>, mimo że posiada metody o tych samych nazwach.
+  </li>
+  <li>Obsługiwane encje (<i>Employe</i>, <i>Indemnites</i>, <i>Cotisations</i>) przez wygenerowanego klienta [C] znajdują się w przestrzeni nazw <i>pam_v6.WsPam </i>
+  </li>
+</ul>
+
+<p>Kod [Global.asax.cs] zmienia się w następujący sposób:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System.Collections.Generic;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> Pam.Web;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> Spring.Context.Support;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> pam_v6.WsPam;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> pam_v6</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">public</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">Global</span> : System.Web.<span style="color:#2b91af">HttpApplication</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    // --- dane statyczne aplikacji ---</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> <span style="color:#2b91af">Employe</span>[] Employes;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> <span style="color:#2b91af">Service1SoapClient</span> PamMetier = <span style="color:#0000ff">null</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> <span style="color:#0000ff">string</span> Msg;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> <span style="color:#0000ff">bool</span> Erreur = <span style="color:#0000ff">false</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    // uruchomienie aplikacji</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">void</span> Application_Start(<span style="color:#0000ff">object</span> sender, <span style="color:#2b91af">EventArgs</span> e)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      // przetwarzanie pliku konfiguracyjnego</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">try</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // utworzenie instancji warstwy [metier]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        PamMetier = <span style="color:#2b91af">ContextRegistry</span>.GetContext().GetObject(<span style="color:#a31515">&quot;pammetier&quot;</span>) <span style="color:#0000ff">as</span> <span style="color:#2b91af">Service1SoapClient</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // uproszczona lista pracowników</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Employes = PamMetier.GetAllIdentitesEmployes();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // operacja zakończyła się powodzeniem</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Msg = <span style="color:#a31515">&quot;Base chargée...&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">catch</span> (<span style="color:#2b91af">Exception</span> ex)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // odnotowano błąd</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Msg = <span style="color:#0000ff">string</span>.Format(<span style="color:#a31515">&quot;L&#x27;erreur suivante s&#x27;est produite lors de l&#x27;accès à la base de données : {0}&quot;</span>, ex);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Erreur = <span style="color:#0000ff">true</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">void</span> Session_Start(<span style="color:#0000ff">object</span> sender, <span style="color:#2b91af">EventArgs</span> e)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      // do sesji dodano pustą listę symulacji </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#2b91af">List</span>&lt;<span style="color:#2b91af">Simulation</span>&gt; simulations = <span style="color:#0000ff">new</span> <span style="color:#2b91af">List</span>&lt;<span style="color:#2b91af">Simulation</span>&gt;();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      Session[<span style="color:#a31515">&quot;simulations&quot;</span>] = simulations;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>W wierszu 24 za pomocą Springa tworzona jest instancja warstwy [C]. Konfiguracja niezbędna do tej instancji znajduje się w pliku [web.config]:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;</span><span style="color:#a31515">configSections</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">      &lt;</span><span style="color:#a31515">sectionGroup</span><span style="color:#0000ff"> </span><span style="color:#ff0000">name</span><span style="color:#0000ff">=</span>&quot;<span style="color:#0000ff">system.web.extensions</span>&quot;<span style="color:#0000ff"> </span><span style="color:#ff0000">type</span><span style="color:#0000ff">=</span>&quot;<span style="color:#0000ff">System.Web.Configuration.SystemWebExtensionsSectionGroup, System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31BF3856AD364E35</span>&quot;<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> ...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">      &lt;/</span><span style="color:#a31515">sectionGroup</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">      &lt;</span><span style="color:#a31515">sectionGroup</span><span style="color:#0000ff"> </span><span style="color:#ff0000">name</span><span style="color:#0000ff">=</span>&quot;<span style="color:#0000ff">spring</span>&quot;<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">        &lt;</span><span style="color:#a31515">section</span><span style="color:#0000ff"> </span><span style="color:#ff0000">name</span><span style="color:#0000ff">=</span>&quot;<span style="color:#0000ff">context</span>&quot;<span style="color:#0000ff"> </span><span style="color:#ff0000">type</span><span style="color:#0000ff">=</span>&quot;<span style="color:#0000ff">Spring.Context.Support.ContextHandler, Spring.Core</span>&quot;<span style="color:#0000ff"> /&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">        &lt;</span><span style="color:#a31515">section</span><span style="color:#0000ff"> </span><span style="color:#ff0000">name</span><span style="color:#0000ff">=</span>&quot;<span style="color:#0000ff">objects</span>&quot;<span style="color:#0000ff"> </span><span style="color:#ff0000">type</span><span style="color:#0000ff">=</span>&quot;<span style="color:#0000ff">Spring.Context.Support.DefaultSectionHandler, Spring.Core</span>&quot;<span style="color:#0000ff"> /&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">      &lt;/</span><span style="color:#a31515">sectionGroup</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;/</span><span style="color:#a31515">configSections</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">  &lt;</span><span style="color:#a31515">spring</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;</span><span style="color:#a31515">context</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">      &lt;</span><span style="color:#a31515">resource</span><span style="color:#0000ff"> </span><span style="color:#ff0000">uri</span><span style="color:#0000ff">=</span>&quot;<span style="color:#0000ff">config://spring/objects</span>&quot;<span style="color:#0000ff"> /&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    &lt;/</span><span style="color:#a31515">context</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">      &lt;</span><span style="color:#a31515">objects</span><span style="color:#0000ff"> </span><span style="color:#ff0000">xmlns</span><span style="color:#0000ff">=</span>&quot;<span style="color:#0000ff">http://www.springframework.net</span>&quot;<span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">        &lt;</span><span style="color:#a31515">object</span><span style="color:#0000ff"> </span><span style="color:#ff0000">id</span><span style="color:#0000ff">=</span>&quot;<span style="color:#0000ff">pammetier</span>&quot;<span style="color:#0000ff"> </span><span style="color:#ff0000">type</span><span style="color:#0000ff">=</span>&quot;<span style="color:#0000ff">pam_v6.WsPam.Service1SoapClient,pam-v6-client-webservice</span>&quot;<span style="color:#0000ff">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">      &lt;/</span><span style="color:#a31515">objects</span><span style="color:#0000ff">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">&lt;/</span><span style="color:#a31515">spring</span><span style="color:#0000ff">&gt;</span></span></span>
+</code></pre></div>
+
+<p>W wierszu 16 warstwa [metier] jest instancją klasy [pam_v6.WsPam.Service1SoapClient], którą można znaleźć w DLL [pam-v6-client-webservice]. Przypominamy, że skonfigurowaliśmy projekt [pam-v6-client-webservice] tak, aby generował ten plik DLL.</p>
+<p>W pliku [Default.aspx.cs] pozostało jeszcze kilka błędów:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015F0000011664342429.png" width="246" height="195" style="display:inline-block; margin:4px;width:6.5cm;height:5.151cm;" class="odt-zoomable" data-zoom-src="images/100000000000015F0000011664342429.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001430000007848216896.png" width="226" height="84" style="display:inline-block; margin:4px;width:5.98cm;height:2.221cm;" class="odt-zoomable" data-zoom-src="images/10000000000001430000007848216896.png" /></td></tr></table>
+
+<ul>
+  <li>wiersze 5, 6: te przestrzenie nazw już nie istnieją. Entities znajdują się teraz w przestrzeni nazw <i>pam_v6 </i>lub <i>pam_v6.WsPam</i>.
+  </li>
+  <li>wiersz 98: wygenerowany klient [C] nie przejął klasy [PamException] z warstwy [dao]. Nie mógł tego zrobić, ponieważ usługa internetowa nie udostępnia tego wyjątku. Postanowiono zastąpić <i>klasę PamException </i>jej klasą nadrzędną <i>Exception</i>.
+  </li>
+</ul>
+
+<p>Kod przyjmuje następującą postać:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System.Web.UI.WebControls;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> pam_v6.WsPam;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> pam_v6</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#0000ff">public</span> <span style="color:#0000ff">partial</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">PagePam</span> : <span style="color:#2b91af">Page</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+</code></pre></div>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">try</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        feuillesalaire = <span style="color:#2b91af">Global</span>.PamMetier.GetSalaire(DropDownListEmployes.SelectedValue, HeuresTravaillées, JoursTravaillés);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#0000ff">catch</span> (<span style="color:#2b91af">Exception</span> ex)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+</code></pre></div>
+
+<p>Po skorygowaniu tych błędów możemy uruchomić aplikację internetową:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000344000001A19DCA68A7.png" width="418" height="209" style="display:inline-block; margin:4px;width:11.06cm;height:5.517cm;" class="odt-zoomable" data-zoom-src="images/1000000000000344000001A19DCA68A7.png" /></td></tr></table>
+
+<ul>
+  <li>w [1], URL klienta internetowego zdalnej usługi internetowej
+  </li>
+  <li>w [2], formularz pracowników został wypełniony. Dane w nim zawarte pochodzą z serwisu internetowego.
+  </li>
+</ul>
+
+<p>Zachęcamy czytelnika do przetestowania tej wersji 6, będącej kopią wersji 4.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Ten kurs-samouczek, autorstwa <strong>Serge'a Tahé</strong>, jest udostępniany publicznie na warunkach licencji
+        <em>Creative Commons Uznanie autorstwa – Zakaz wykorzystania komercyjnego –
+        Na tych samych warunkach 3.0 bez zmian</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
